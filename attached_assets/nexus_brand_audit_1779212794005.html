@@ -1,0 +1,252 @@
+
+<style>
+  .audit-section { margin-bottom: 2rem; }
+  .score-bar-bg { background: var(--color-background-secondary); border-radius: 4px; height: 8px; width: 100%; }
+  .score-bar-fill { height: 8px; border-radius: 4px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin: 2px; }
+  .tag-ok { background: #EAF3DE; color: #3B6D11; }
+  .tag-warn { background: #FAEEDA; color: #854F0B; }
+  .tag-bad { background: #FCEBEB; color: #A32D2D; }
+  .tag-info { background: #E6F1FB; color: #185FA5; }
+  .criterion-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .criterion-label { font-size: 13px; color: var(--color-text-secondary); min-width: 140px; }
+  .criterion-note { font-size: 12px; color: var(--color-text-tertiary); flex: 1; }
+  .score-num { font-size: 13px; font-weight: 500; min-width: 32px; text-align: right; }
+  .color-swatch { width: 28px; height: 28px; border-radius: 6px; border: 0.5px solid var(--color-border-tertiary); display: inline-block; }
+  .palette-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+  .font-sample { padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .rec-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; margin: 8px 0; }
+  .rec-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .rec-body { font-size: 12px; color: var(--color-text-secondary); margin: 0; line-height: 1.5; }
+  .overall-score { font-size: 48px; font-weight: 500; line-height: 1; }
+  .section-title { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--color-text-tertiary); text-transform: uppercase; margin: 0 0 12px; }
+</style>
+
+<h2 class="sr-only">Diagnóstico completo de branding — Nexus Intelligence</h2>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 2rem;">
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+    <p class="section-title">Nota geral da marca</p>
+    <div style="display: flex; align-items: baseline; gap: 8px;">
+      <span class="overall-score" style="color: #EF9F27;">6.1</span>
+      <span style="font-size: 18px; color: var(--color-text-secondary);">/ 10</span>
+    </div>
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 8px 0 0;">Identidade funcional, mas genérica. Falta caráter humano e contraste estratégico.</p>
+  </div>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+    <p class="section-title">Veredicto rápido</p>
+    <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; color: var(--color-text-secondary);">Logo / Símbolo</span>
+        <span class="tag tag-ok">✓ Forte</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; color: var(--color-text-secondary);">Paleta de cores</span>
+        <span class="tag tag-warn">⚠ Genérica</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; color: var(--color-text-secondary);">Tipografia</span>
+        <span class="tag tag-bad">✗ Monótona</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; color: var(--color-text-secondary);">Contraste / Acessibilidade</span>
+        <span class="tag tag-bad">✗ Falha</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 13px; color: var(--color-text-secondary);">Personalidade da marca</span>
+        <span class="tag tag-warn">⚠ Apagada</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="audit-section">
+  <p class="section-title">Critérios detalhados</p>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+
+    <div class="criterion-row">
+      <span class="criterion-label">Logo & Símbolo</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 88%; background: #639922;"></div></div>
+      </div>
+      <span class="score-num" style="color: #3B6D11;">8.8</span>
+      <span class="criterion-note">Conceito de nós conectados é forte. Escalável e memorável. Versões clara/escura bem resolvidas.</span>
+    </div>
+
+    <div class="criterion-row">
+      <span class="criterion-label">Paleta primária</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 52%; background: #EF9F27;"></div></div>
+      </div>
+      <span class="score-num" style="color: #854F0B;">5.2</span>
+      <span class="criterion-note">Azul navy repetitivo. Âmbar dourado subutilizado. Falta hierarquia cromática clara.</span>
+    </div>
+
+    <div class="criterion-row">
+      <span class="criterion-label">Contraste / WCAG</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 38%; background: #E24B4A;"></div></div>
+      </div>
+      <span class="score-num" style="color: #A32D2D;">3.8</span>
+      <span class="criterion-note">Texto azul claro sobre fundo escuro azul: ratio ~2.5:1. WCAG exige mínimo 4.5:1. Falha grave.</span>
+    </div>
+
+    <div class="criterion-row">
+      <span class="criterion-label">Tipografia</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 42%; background: #E24B4A;"></div></div>
+      </div>
+      <span class="score-num" style="color: #A32D2D;">4.2</span>
+      <span class="criterion-note">Inter em todos os pesos sem fonte display de impacto. Sem personalidade. Não diferencia hierarquia visual.</span>
+    </div>
+
+    <div class="criterion-row">
+      <span class="criterion-label">Consistência sistêmica</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 72%; background: #EF9F27;"></div></div>
+      </div>
+      <span class="score-num" style="color: #854F0B;">7.2</span>
+      <span class="criterion-note">Tokens bem definidos, manual completo. Falta aplicação coerente nos ads (azul escuro vs azul royal).</span>
+    </div>
+
+    <div class="criterion-row" style="border-bottom: none;">
+      <span class="criterion-label">Personalidade / Tom</span>
+      <div style="flex: 1;">
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 55%; background: #EF9F27;"></div></div>
+      </div>
+      <span class="score-num" style="color: #854F0B;">5.5</span>
+      <span class="criterion-note">Tagline forte ("Automatize. Cresça. Domine."). Mas identidade visual não sustenta esse tom assertivo.</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="audit-section">
+  <p class="section-title">Problema 1 — Paleta monocromática demais</p>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px;">O que existe agora — tudo vive em variações do mesmo azul escuro:</p>
+    <div class="palette-row">
+      <div><div class="color-swatch" style="background: #0A0F1E;"></div><p style="font-size: 11px; color: var(--color-text-tertiary); margin: 4px 0; text-align: center;">#0A0F1E</p></div>
+      <div><div class="color-swatch" style="background: #0D1525;"></div><p style="font-size: 11px; color: var(--color-text-tertiary); margin: 4px 0; text-align: center;">#0D1525</p></div>
+      <div><div class="color-swatch" style="background: #1A3A6B;"></div><p style="font-size: 11px; color: var(--color-text-tertiary); margin: 4px 0; text-align: center;">#1A3A6B</p></div>
+      <div><div class="color-swatch" style="background: #2B5FA6;"></div><p style="font-size: 11px; color: var(--color-text-tertiary); margin: 4px 0; text-align: center;">#2B5FA6</p></div>
+      <div><div class="color-swatch" style="background: #4A90D9;"></div><p style="font-size: 11px; color: var(--color-text-tertiary); margin: 4px 0; text-align: center;">#4A90D9</p></div>
+      <span style="font-size: 24px; color: var(--color-text-tertiary); align-self: center;">→</span>
+      <span style="font-size: 13px; color: var(--color-text-secondary); align-self: center;">Sem respiro, sem contraste emocional, sem hierarquia</span>
+    </div>
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 12px 0 8px;">O âmbar dourado (seu "acento de prosperidade") aparece só 1x nos ads — e deveria ser a cor de ação em todo o sistema.</p>
+    <div class="palette-row">
+      <span class="tag tag-info">Referência: 99designs</span>
+      <span class="tag tag-info">Navy + laranja forte = diferença imediata</span>
+      <span class="tag tag-info">Regra 60-30-10 não aplicada</span>
+    </div>
+  </div>
+</div>
+
+<div class="audit-section">
+  <p class="section-title">Problema 2 — Tipografia sem personalidade</p>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 12px;">Inter é uma fonte funcional e respeitável — mas é a mais usada no mundo SaaS. Não diferencia. O que está faltando:</p>
+    <div class="font-sample">
+      <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 4px;">O que você tem — Inter em tudo</p>
+      <p style="font-size: 20px; font-weight: 500; margin: 0; color: var(--color-text-primary);">Automatize. Cresça. Domine.</p>
+      <p style="font-size: 14px; color: var(--color-text-secondary); margin: 4px 0 0;">Plataforma completa para semijoias</p>
+    </div>
+    <div class="font-sample" style="border-bottom: none;">
+      <p style="font-size: 11px; color: var(--color-text-tertiary); margin: 0 0 4px;">O que marcas de referência fazem — display font de impacto + sans-serif para corpo</p>
+      <p style="font-size: 22px; font-weight: 700; font-family: Georgia, serif; margin: 0; color: var(--color-text-primary);">Automatize. Cresça. Domine.</p>
+      <p style="font-size: 14px; color: var(--color-text-secondary); margin: 4px 0 0; font-family: var(--font-sans);">Plataforma completa para semijoias</p>
+    </div>
+    <div style="margin-top: 12px;">
+      <span class="tag tag-info">Fontes display recomendadas para pesquisar:</span>
+      <span class="tag tag-warn">Syne</span>
+      <span class="tag tag-warn">Space Grotesk</span>
+      <span class="tag tag-warn">DM Sans</span>
+      <span class="tag tag-warn">Bricolage Grotesque</span>
+      <span class="tag tag-warn">Cabinet Grotesk</span>
+    </div>
+  </div>
+</div>
+
+<div class="audit-section">
+  <p class="section-title">Problema 3 — Contraste que falha acessibilidade</p>
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div style="background: #0D1525; border-radius: var(--border-radius-md); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+        <p style="font-size: 11px; color: #4A8FD4; margin: 0; font-weight: 500;">NEXUS INTELLIGENCE — SISTEMA</p>
+        <p style="font-size: 14px; color: #7EB8F0; margin: 0;">Paleta de Cores</p>
+        <p style="font-size: 10px; color: #E24B4A; margin: 4px 0 0; font-weight: 500;">⚠ Ratio ~2.4:1 — REPROVA WCAG</p>
+      </div>
+      <div style="background: #0D1525; border-radius: var(--border-radius-md); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+        <p style="font-size: 11px; color: #8AB4E0; margin: 0; font-weight: 500;">NEXUS INTELLIGENCE — SISTEMA</p>
+        <p style="font-size: 16px; color: #FFFFFF; margin: 0; font-weight: 500;">Paleta de Cores</p>
+        <p style="font-size: 10px; color: #639922; margin: 4px 0 0; font-weight: 500;">✓ Ratio ~11:1 — APROVADO</p>
+      </div>
+    </div>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin: 12px 0 0;">Texto em azul médio (#7EB8F0) sobre fundo navy profundo falha WCAG AA. Trocar texto de rótulo por branco puro ou cinza claro resolve imediatamente.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="audit-section">
+  <p class="section-title">Recomendações de melhoria</p>
+
+  <div class="rec-card">
+    <p class="rec-title">1. Introduza uma fonte display como headline — mantenha Inter para corpo</p>
+    <p class="rec-body">Pesquise no Google Fonts: Syne (geométrica, tech premium), Bricolage Grotesque (editorial, forte), ou DM Serif Display para dar peso emocional aos títulos. Títulos grandes com display + subtítulos em Inter cria hierarquia real.</p>
+  </div>
+
+  <div class="rec-card">
+    <p class="rec-title">2. Ative o âmbar dourado como cor de ação principal em todo o sistema</p>
+    <p class="rec-body">O âmbar (#F5C36E) já existe na paleta como "prosperidade" mas aparece só 1 vez nos ads. Todo CTA, botão primário e número de destaque deveria usar âmbar — não azul. O azul escuro fica como base estrutural. Isso cria contraste emocional imediato.</p>
+  </div>
+
+  <div class="rec-card">
+    <p class="rec-title">3. Adicione um tom de fundo off-white / cinza frio para versão light</p>
+    <p class="rec-body">A marca toda vive no dark mode. Uma versão light com fundo #F4F6F9 (cinza azulado frio) + textos navy + acentos âmbar cria versatilidade — essencial para documentos, apresentações, propostas comerciais. Marcas SaaS maduras têm os dois sistemas.</p>
+  </div>
+
+  <div class="rec-card">
+    <p class="rec-title">4. Corrija o contraste dos rótulos de seção no brand guide</p>
+    <p class="rec-body">Os textos em azul médio sobre fundo navy (#0D1525) reprovam WCAG AA. Use branco #FFFFFF ou cinza bem claro #D0DCF0 para todos os rótulos. O azul claro fica reservado exclusivamente para links e destaques interativos.</p>
+  </div>
+
+  <div class="rec-card">
+    <p class="rec-title">5. Crie variações dos ads em fundo light — o atual parece "noite eterna"</p>
+    <p class="rec-body">Os 3 ads (imagens 6, 7, 8) são visualmente corretos mas geram fadiga: mesmo padrão escuro. Um ad com fundo branco + tipografia navy bold + acento âmbar quebra o padrão e performa melhor em feeds claros do Instagram/Facebook.</p>
+  </div>
+
+  <div class="rec-card">
+    <p class="rec-title">6. O logo em fundo azul royal (imagem 8) quebra consistência</p>
+    <p class="rec-body">No ad "Sua operação. Zero humano no meio." o fundo é azul royal médio — diferente do navy profundo do brand guide. Define 1 único azul de fundo para dark mode. A inconsistência entre #0A0F1E e azul royal visível naquele ad sinaliza que ainda não existe um token único de background.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="audit-section">
+  <p class="section-title">O que já está bem — não mude</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary);">Conceito do símbolo</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Nós conectados = nexo de conexões. Funciona em todas escalas. Conceito forte e único.</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary);">Taglines dos ads</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">"93% de margem", "Zero humano no meio" — copy direta, assertiva, memorável. Não mude.</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary);">Sistema de ícones</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Estilo de linha geométrica consistente com o símbolo. Linha visual coerente.</p>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary);">Completude do manual</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Brand guide com logo, cores, tipo, ícones — estrutura profissional. Refine, não reconstrua.</p>
+    </div>
+  </div>
+</div>
+
+<p style="font-size: 11px; color: var(--color-text-tertiary); text-align: center; margin: 1.5rem 0 0;">Diagnóstico baseado em WCAG 2.1, referências 99designs, The Branx 2025 e análise comparativa de SaaS brands</p>

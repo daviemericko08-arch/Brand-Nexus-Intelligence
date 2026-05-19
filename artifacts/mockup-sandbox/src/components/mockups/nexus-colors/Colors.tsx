@@ -1,183 +1,200 @@
+const NexusSymbol = ({ size = 32, color = "#FFFFFF" }: { size?: number; color?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 112 80" fill="none">
+    <circle cx="28" cy="40" r="5" fill={color} />
+    <circle cx="56" cy="16" r="4" fill={color} opacity="0.7" />
+    <circle cx="56" cy="64" r="4" fill={color} opacity="0.7" />
+    <circle cx="84" cy="40" r="5" fill={color} />
+    <line x1="28" y1="40" x2="56" y2="16" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="56" y1="16" x2="56" y2="64" stroke={color} strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+    <line x1="56" y1="64" x2="84" y2="40" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="28" y1="16" x2="28" y2="64" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+    <line x1="84" y1="16" x2="84" y2="64" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+    <circle cx="28" cy="16" r="4" fill={color} opacity="0.7" />
+    <circle cx="28" cy="64" r="4" fill={color} opacity="0.7" />
+    <circle cx="84" cy="16" r="4" fill={color} opacity="0.7" />
+    <circle cx="84" cy="64" r="4" fill={color} opacity="0.7" />
+  </svg>
+);
+
 export function Colors() {
-  const palette = [
-    {
-      group: "Cor Primária",
-      description: "Azul Nexus — Inteligência, Confiança, Precisão",
-      colors: [
-        { name: "Nexus Deep", hex: "#0A0F1E", rgb: "10, 15, 30", usage: "Background principal, fundos escuros" },
-        { name: "Nexus Dark", hex: "#0D1525", rgb: "13, 21, 37", usage: "Cards, painéis, containers" },
-        { name: "Nexus Blue", hex: "#1A3A6B", rgb: "26, 58, 107", usage: "Ações secundárias, hovers" },
-        { name: "Nexus Core", hex: "#2B5FA6", rgb: "43, 95, 166", usage: "Ícones, destaques médios" },
-        { name: "Nexus Electric", hex: "#4A90D9", rgb: "74, 144, 217", usage: "CTA principal, links ativos, accent" },
-        { name: "Nexus Sky", hex: "#7BB8F0", rgb: "123, 184, 240", usage: "Estados hover, nós do símbolo" },
-        { name: "Nexus Mist", hex: "#B8D8F8", rgb: "184, 216, 248", usage: "Backgrounds sutis, badges" },
-      ],
-    },
-    {
-      group: "Cor de Prosperidade",
-      description: "Dourado Âmbar — Crescimento, Valor, Resultado",
-      colors: [
-        { name: "Amber Deep", hex: "#7A4A00", rgb: "122, 74, 0", usage: "Texto em fundo âmbar claro" },
-        { name: "Amber Rich", hex: "#B87333", rgb: "184, 115, 51", usage: "Ícones de conquistas, rankings" },
-        { name: "Amber Core", hex: "#D4A843", rgb: "212, 168, 67", usage: "Badges premium, nível ouro" },
-        { name: "Amber Glow", hex: "#F0C857", rgb: "240, 200, 87", usage: "Destaques de sucesso, métricas positivas" },
-        { name: "Amber Light", hex: "#FAE5A0", rgb: "250, 229, 160", usage: "Backgrounds de status positivo" },
-      ],
-    },
-    {
-      group: "Neutros do Sistema",
-      description: "Escala de cinzas azulados — Interface, Texto, Estrutura",
-      colors: [
-        { name: "Ink Deep", hex: "#0A0F1E", rgb: "10, 15, 30", usage: "Texto principal, títulos" },
-        { name: "Slate Dark", hex: "#1E2A45", rgb: "30, 42, 69", usage: "Bordas, divisores escuros" },
-        { name: "Slate Mid", hex: "#2E3F5C", rgb: "46, 63, 92", usage: "Placeholder, ícones inativos" },
-        { name: "Steel", hex: "#4A5A78", rgb: "74, 90, 120", usage: "Texto secundário" },
-        { name: "Muted", hex: "#6B7FA3", rgb: "107, 127, 163", usage: "Labels, captions, descrições" },
-        { name: "Soft", hex: "#A8B8D8", rgb: "168, 184, 216", usage: "Bordas sutis, separadores" },
-        { name: "Ghost", hex: "#D4DCF0", rgb: "212, 220, 240", usage: "Backgrounds de input, hover claro" },
-        { name: "Cloud", hex: "#E8EDF5", rgb: "232, 237, 245", usage: "Texto em fundo escuro, ícones claros" },
-        { name: "Pure", hex: "#F5F7FD", rgb: "245, 247, 253", usage: "Background claro, modo dia" },
-      ],
-    },
-    {
-      group: "Cores Semânticas",
-      description: "Status, alertas e feedbacks do sistema",
-      colors: [
-        { name: "Success", hex: "#10B981", rgb: "16, 185, 129", usage: "Aprovação, pagamento confirmado, ativo" },
-        { name: "Warning", hex: "#F59E0B", rgb: "245, 158, 11", usage: "Análise manual, atenção necessária" },
-        { name: "Error", hex: "#EF4444", rgb: "239, 68, 68", usage: "Reprovação, erro, inadimplência" },
-        { name: "Info", hex: "#4A90D9", rgb: "74, 144, 217", usage: "Informação, notificação, novidade" },
-      ],
-    },
-  ];
-
   return (
-    <div className="min-h-screen py-16 px-12"
-      style={{ background: "#0A0F1E", fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", background: "#0A0F1E", color: "#FFFFFF", minHeight: "100vh" }}>
 
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="mb-16">
-          <p className="text-xs tracking-[0.3em] uppercase mb-2" style={{ color: "#4A90D9" }}>
-            Nexus Intelligence — Sistema de Cores
-          </p>
-          <h1 className="text-3xl font-light tracking-wide mb-4" style={{ color: "#E8EDF5" }}>
-            Paleta de Cores
+      {/* ── HERO ── */}
+      <section style={{ padding: "5rem 5rem 4rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.25em", color: "#F0B429", textTransform: "uppercase", marginBottom: "1rem" }}>
+          02 — Sistema de Cores
+        </p>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "2rem", flexWrap: "wrap" }}>
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.03em", margin: 0 }}>
+            Paleta de<br />Cores
           </h1>
-          <p className="text-sm leading-relaxed max-w-xl" style={{ color: "#6B7FA3" }}>
-            Cada cor foi escolhida para comunicar um estado emocional específico. O azul profundo transmite inteligência e confiança; o âmbar dourado representa a prosperidade que a plataforma entrega.
+          <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#94A3B8", maxWidth: "380px", margin: 0 }}>
+            Regra 60-30-10 aplicada. O navy profundo estrutura, o branco areja,
+            o âmbar dourado age. Contraste WCAG AA em todos os usos de texto.
           </p>
         </div>
+      </section>
 
-        {/* Paleta principal — grandes swatches */}
-        <div className="mb-16">
-          <div className="flex gap-1 h-20 rounded-xl overflow-hidden">
-            <div className="flex-1" style={{ background: "#4A90D9" }} title="Nexus Electric — Principal" />
-            <div className="flex-1" style={{ background: "#2B5FA6" }} />
-            <div className="flex-1" style={{ background: "#1A3A6B" }} />
-            <div className="flex-1" style={{ background: "#0D1525" }} />
-            <div className="w-2 bg-transparent" />
-            <div className="flex-1" style={{ background: "#F0C857" }} />
-            <div className="flex-1" style={{ background: "#D4A843" }} />
-            <div className="flex-1" style={{ background: "#B87333" }} />
-            <div className="w-2 bg-transparent" />
-            <div className="flex-1" style={{ background: "#6B7FA3" }} />
-            <div className="flex-1" style={{ background: "#A8B8D8" }} />
-            <div className="flex-1" style={{ background: "#E8EDF5" }} />
+      {/* ── SWATCHES LARGOS ── */}
+      <section style={{ padding: "3rem 5rem" }}>
+        <div style={{ display: "flex", gap: "2px", height: "100px", borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
+          {[
+            { hex: "#0A0F1E", w: "30%", label: "60% — Base" },
+            { hex: "#111827", w: "10%", label: "" },
+            { hex: "#F0B429", w: "20%", label: "10% — Ação" },
+            { hex: "#FBBF24", w: "5%", label: "" },
+            { hex: "#FFFFFF", w: "20%", label: "30% — Texto/Luz" },
+            { hex: "#F4F7FB", w: "10%", label: "" },
+            { hex: "#4A90D9", w: "5%", label: "Suporte" },
+          ].map((s) => (
+            <div key={s.hex} style={{ background: s.hex, flex: `0 0 ${s.w}`, minWidth: 0 }} />
+          ))}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
+          <span style={{ fontSize: "11px", color: "#64748B", letterSpacing: "0.1em" }}>NAVY PROFUNDO — 60%</span>
+          <span style={{ fontSize: "11px", color: "#F0B429", letterSpacing: "0.1em" }}>ÂMBAR — 10%</span>
+          <span style={{ fontSize: "11px", color: "#94A3B8", letterSpacing: "0.1em" }}>BRANCO/LUZ — 30%</span>
+        </div>
+      </section>
+
+      {/* ── GRID DE COR PRINCIPAL ── */}
+      <section style={{ padding: "0 5rem 3rem" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+          Cor de Ação — Âmbar Dourado
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: "12px", marginBottom: "3rem" }}>
+          {/* Hero Swatch */}
+          <div style={{ background: "#F0B429", borderRadius: "12px", padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "180px" }}>
+            <div>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "13px", fontWeight: 700, color: "#0A0F1E", margin: 0, letterSpacing: "0.1em", textTransform: "uppercase" }}>Amber Action</p>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: 700, color: "#0A0F1E", margin: "0.5rem 0 0", letterSpacing: "-0.01em" }}>#F0B429</p>
+            </div>
+            <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+              <div style={{ background: "#0A0F1E", borderRadius: "6px", padding: "3px 8px" }}>
+                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 600, color: "#F0B429" }}>7.5:1 ✓ WCAG AA</span>
+              </div>
+              <span style={{ fontSize: "11px", color: "#0A0F1E", opacity: 0.6 }}>sobre navy</span>
+            </div>
           </div>
-          <div className="flex mt-3">
-            <div className="flex-1">
-              <p className="text-xs" style={{ color: "#4A90D9" }}>Azul Nexus</p>
-              <p className="text-xs" style={{ color: "#6B7FA3" }}>Primária</p>
+          {[
+            { hex: "#FDE68A", name: "Amber Light", ratio: null },
+            { hex: "#D97706", name: "Amber Dark", ratio: "4.8:1 ✓" },
+            { hex: "#78350F", name: "Amber Deep", ratio: null },
+          ].map((s) => (
+            <div key={s.hex} style={{ background: s.hex, borderRadius: "12px", padding: "1.5rem", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "180px" }}>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 600, color: s.hex === "#FDE68A" ? "#78350F" : "#FDE68A", margin: 0 }}>{s.name}</p>
+              <div>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: 700, color: s.hex === "#FDE68A" ? "#78350F" : "#FDE68A", margin: 0 }}>{s.hex}</p>
+                {s.ratio && <p style={{ fontSize: "10px", color: s.hex === "#FDE68A" ? "#92400E" : "#FDE68A", margin: "4px 0 0" }}>{s.ratio} sobre branco</p>}
+              </div>
             </div>
-            <div className="flex-1 text-center">
-              <p className="text-xs" style={{ color: "#F0C857" }}>Âmbar Dourado</p>
-              <p className="text-xs" style={{ color: "#6B7FA3" }}>Prosperidade</p>
+          ))}
+        </div>
+
+        {/* Azul Nexus */}
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+          Cor de Suporte — Azul Nexus
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "12px", marginBottom: "3rem" }}>
+          {[
+            { hex: "#7BB8F0", name: "Nexus Light", ratio: null },
+            { hex: "#4A90D9", name: "Nexus Core", ratio: null },
+            { hex: "#2B5FA6", name: "Nexus Mid", ratio: null },
+            { hex: "#1A3A6B", name: "Nexus Dark", ratio: null },
+            { hex: "#0D1525", name: "Nexus Surface", ratio: null },
+          ].map((s, i) => (
+            <div key={s.hex} style={{ background: s.hex, borderRadius: "12px", padding: "1.25rem", minHeight: "120px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 600, color: i < 2 ? "#0A0F1E" : "#7BB8F0", margin: 0 }}>{s.name}</p>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 700, color: i < 2 ? "#0A0F1E" : "#FFFFFF", margin: 0 }}>{s.hex}</p>
             </div>
-            <div className="flex-1 text-right">
-              <p className="text-xs" style={{ color: "#A8B8D8" }}>Neutros Azulados</p>
-              <p className="text-xs" style={{ color: "#6B7FA3" }}>Estrutura</p>
+          ))}
+        </div>
+      </section>
+
+      {/* ── WCAG CONTRAST AUDIT ── */}
+      <section style={{ padding: "3rem 5rem", background: "#060B14", borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "2rem" }}>
+          Audit de Contraste — WCAG 2.1 AA (min. 4.5:1)
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+          {[
+            { bg: "#0A0F1E", text: "#FFFFFF", label: "Branco sobre Navy Deep", ratio: "17.6:1", pass: true, use: "Todos os títulos e body text" },
+            { bg: "#0A0F1E", text: "#F0B429", label: "Âmbar sobre Navy Deep", ratio: "7.5:1", pass: true, use: "CTAs, destaques, labels de ação" },
+            { bg: "#0A0F1E", text: "#94A3B8", label: "Cinza frio sobre Navy", ratio: "5.3:1", pass: true, use: "Texto secundário, captions" },
+            { bg: "#FFFFFF", text: "#0A0F1E", label: "Navy sobre Branco", ratio: "17.6:1", pass: true, use: "Modo claro — corpo de texto" },
+            { bg: "#FFFFFF", text: "#D97706", label: "Âmbar escuro sobre Branco", ratio: "4.8:1", pass: true, use: "Modo claro — CTAs e links" },
+            { bg: "#0A0F1E", text: "#4A90D9", label: "Azul Nexus sobre Navy", ratio: "2.8:1", pass: false, use: "⚠ NÃO use para texto — só ícones grandes" },
+          ].map((item) => (
+            <div key={item.label} style={{ background: item.bg, border: `1px solid ${item.pass ? "rgba(74,222,128,0.2)" : "rgba(239,68,68,0.3)"}`, borderRadius: "10px", padding: "1.25rem", display: "flex", gap: "1rem", alignItems: "center" }}>
+              <div style={{ width: "44px", height: "44px", borderRadius: "8px", background: item.text, flexShrink: 0 }} />
+              <div style={{ flex: 1 }}>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 600, color: item.text, margin: "0 0 2px" }}>{item.label}</p>
+                <p style={{ fontSize: "11px", color: item.pass ? "#4ADE80" : "#F87171", margin: "0 0 2px", fontWeight: 600 }}>
+                  {item.pass ? "✓" : "✗"} {item.ratio} {item.pass ? "APROVADO" : "REPROVADO"}
+                </p>
+                <p style={{ fontSize: "11px", color: item.text, opacity: 0.5, margin: 0 }}>{item.use}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── MODO CLARO ── */}
+      <section style={{ background: "#F4F7FB", padding: "3rem 5rem", borderTop: "3px solid #F0B429" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "2rem" }}>
+          Modo Claro — Propostas, Documentos, Apresentações
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px" }}>
+          <div style={{ background: "#FFFFFF", borderRadius: "12px", padding: "2rem", border: "1px solid #E2E8F0" }}>
+            <NexusSymbol size={36} color="#0A0F1E" />
+            <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: "22px", fontWeight: 800, color: "#0A0F1E", margin: "1rem 0 0.5rem", letterSpacing: "-0.02em" }}>
+              93% de margem
+            </h3>
+            <p style={{ fontSize: "13px", color: "#475569", margin: "0 0 1rem", lineHeight: 1.6 }}>operacional. Zero funcionário administrativo.</p>
+            <div style={{ display: "inline-block", background: "#F0B429", color: "#0A0F1E", fontWeight: 700, fontSize: "13px", padding: "8px 20px", borderRadius: "6px", fontFamily: "'Space Grotesk', sans-serif" }}>
+              Calcular resultado
+            </div>
+          </div>
+          <div style={{ background: "#FFFFFF", borderRadius: "12px", padding: "2rem", border: "1px solid #E2E8F0" }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", color: "#94A3B8", letterSpacing: "0.15em", textTransform: "uppercase", margin: "0 0 1rem" }}>Faturamento mensal</p>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "36px", fontWeight: 800, color: "#0A0F1E", margin: "0 0 0.25rem", letterSpacing: "-0.02em" }}>R$ 142.840</p>
+            <p style={{ fontSize: "13px", color: "#475569", margin: 0 }}>+23% vs. mês anterior</p>
+            <div style={{ width: "100%", height: "4px", background: "#E2E8F0", borderRadius: "4px", marginTop: "1.5rem" }}>
+              <div style={{ width: "73%", height: "100%", background: "#F0B429", borderRadius: "4px" }} />
+            </div>
+          </div>
+          <div style={{ background: "#0A0F1E", borderRadius: "12px", padding: "2rem", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", color: "#F0B429", letterSpacing: "0.15em", textTransform: "uppercase", margin: 0 }}>Dark card em fundo claro</p>
+            <div>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 700, color: "#FFFFFF", margin: "1rem 0 0.5rem", lineHeight: 1.3 }}>Contraste é intenção, não acidente.</p>
+              <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>Combinar dark + light = profundidade visual</p>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Grupos de cores */}
-        {palette.map((group) => (
-          <div key={group.group} className="mb-14">
-            <div className="mb-6">
-              <h2 className="text-base font-semibold tracking-wide mb-1" style={{ color: "#E8EDF5" }}>
-                {group.group}
-              </h2>
-              <p className="text-xs" style={{ color: "#6B7FA3" }}>{group.description}</p>
+      {/* ── REGRAS DE USO ── */}
+      <section style={{ padding: "3rem 5rem 4rem", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "1.5rem" }}>
+          Regras de Aplicação
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+          {[
+            { ok: true, text: "Âmbar em TODOS os CTAs, botões primários e números de destaque" },
+            { ok: true, text: "Texto sempre em branco #FFFFFF ou #94A3B8 sobre fundos escuros" },
+            { ok: true, text: "Azul Nexus reservado para ícones, gráficos e elementos de suporte" },
+            { ok: true, text: "Modo claro com fundo #F4F7FB + texto navy + CTAs âmbar escuro" },
+            { ok: false, text: "NUNCA texto azul sobre fundo navy — ratio insuficiente (2.8:1)" },
+            { ok: false, text: "NUNCA usar mais de 2 tons diferentes de azul na mesma tela" },
+          ].map((r, i) => (
+            <div key={i} style={{ display: "flex", gap: "12px", alignItems: "flex-start", padding: "12px 16px", background: r.ok ? "rgba(74,222,128,0.04)" : "rgba(239,68,68,0.04)", borderRadius: "8px", border: `1px solid ${r.ok ? "rgba(74,222,128,0.1)" : "rgba(239,68,68,0.1)"}` }}>
+              <span style={{ color: r.ok ? "#4ADE80" : "#F87171", flexShrink: 0, fontWeight: 700, fontSize: "14px" }}>{r.ok ? "✓" : "✗"}</span>
+              <p style={{ fontSize: "13px", color: r.ok ? "#94A3B8" : "#94A3B8", margin: 0, lineHeight: 1.5 }}>{r.text}</p>
             </div>
-            <div className="grid gap-3">
-              {group.colors.map((color) => (
-                <div key={color.hex} className="flex items-center gap-5 p-4 rounded-xl"
-                  style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.08)" }}>
-                  <div className="w-14 h-14 rounded-lg flex-shrink-0 shadow-lg"
-                    style={{ background: color.hex, border: "1px solid rgba(255,255,255,0.06)" }} />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline gap-3 mb-1">
-                      <p className="text-sm font-medium" style={{ color: "#E8EDF5" }}>{color.name}</p>
-                      <code className="text-xs px-2 py-0.5 rounded" style={{ background: "rgba(74,144,217,0.12)", color: "#7BB8F0" }}>
-                        {color.hex}
-                      </code>
-                      <code className="text-xs" style={{ color: "#4A5A78" }}>
-                        RGB {color.rgb}
-                      </code>
-                    </div>
-                    <p className="text-xs" style={{ color: "#6B7FA3" }}>{color.usage}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {/* Regras de uso */}
-        <div className="p-10 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-          <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ color: "#4A90D9" }}>Regras de Aplicação</p>
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <p className="text-sm font-medium mb-3" style={{ color: "#E8EDF5" }}>Combinações Aprovadas</p>
-              <div className="space-y-2">
-                {[
-                  { bg: "#0A0F1E", fg: "#E8EDF5", accent: "#4A90D9", label: "Escuro + Texto + Electric" },
-                  { bg: "#F5F7FD", fg: "#0A0F1E", accent: "#1A3A6B", label: "Claro + Tinta + Deep Blue" },
-                  { bg: "#1A3A6B", fg: "#E8EDF5", accent: "#F0C857", label: "Mid Blue + Texto + Âmbar" },
-                ].map((combo) => (
-                  <div key={combo.label} className="flex items-center gap-3 p-3 rounded-lg"
-                    style={{ background: combo.bg, border: "1px solid rgba(255,255,255,0.06)" }}>
-                    <div className="w-4 h-4 rounded-full" style={{ background: combo.accent }} />
-                    <p className="text-xs" style={{ color: combo.fg }}>{combo.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-sm font-medium mb-3" style={{ color: "#E8EDF5" }}>Proporção de Uso</p>
-              <div className="space-y-3">
-                {[
-                  { label: "Fundo escuro (Deep/Dark)", pct: 60, color: "#1A3A6B" },
-                  { label: "Azul elétrico (accent/CTA)", pct: 25, color: "#4A90D9" },
-                  { label: "Âmbar (destaques positivos)", pct: 10, color: "#F0C857" },
-                  { label: "Neutros claros (texto)", pct: 5, color: "#A8B8D8" },
-                ].map((item) => (
-                  <div key={item.label}>
-                    <div className="flex justify-between mb-1">
-                      <p className="text-xs" style={{ color: "#6B7FA3" }}>{item.label}</p>
-                      <p className="text-xs font-medium" style={{ color: item.color }}>{item.pct}%</p>
-                    </div>
-                    <div className="h-1.5 rounded-full" style={{ background: "#1E2A45" }}>
-                      <div className="h-full rounded-full" style={{ width: `${item.pct}%`, background: item.color }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

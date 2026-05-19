@@ -1,180 +1,164 @@
 export function Typography() {
   return (
-    <div className="min-h-screen py-16 px-12"
-      style={{ background: "#0A0F1E", fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <div className="max-w-5xl mx-auto">
+    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", background: "#0A0F1E", color: "#FFFFFF", minHeight: "100vh" }}>
 
-        {/* Header */}
-        <div className="mb-16">
-          <p className="text-xs tracking-[0.3em] uppercase mb-2" style={{ color: "#4A90D9" }}>
-            Nexus Intelligence — Sistema Tipográfico
-          </p>
-          <h1 className="text-3xl font-light tracking-wide mb-4" style={{ color: "#E8EDF5" }}>
-            Tipografia
-          </h1>
-          <p className="text-sm leading-relaxed max-w-xl" style={{ color: "#6B7FA3" }}>
-            Duas fontes trabalham juntas para comunicar precisão e autoridade. Inter para a interface funcional; uma fonte de display para impacto nos títulos.
-          </p>
-        </div>
+      {/* ── HERO ── */}
+      <section style={{ padding: "5rem 5rem 4rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.25em", color: "#F0B429", textTransform: "uppercase", marginBottom: "1rem" }}>
+          03 — Sistema Tipográfico
+        </p>
+        <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(2.5rem, 5vw, 4rem)", fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.03em", margin: "0 0 1.5rem" }}>
+          Tipografia
+        </h1>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#94A3B8", maxWidth: "480px", margin: 0 }}>
+          Três fontes. Três papéis. Hierarquia visual imediata.
+          Syne para impacto, Space Grotesk para clareza técnica, Inter para leitura.
+        </p>
+      </section>
 
-        {/* Fonte Principal — Inter */}
-        <div className="mb-16 p-10 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-          <div className="flex items-start justify-between mb-8">
-            <div>
-              <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "#4A90D9" }}>Fonte Principal</p>
-              <h2 className="text-4xl font-bold tracking-tight" style={{ color: "#E8EDF5" }}>Inter</h2>
-              <p className="text-sm mt-2" style={{ color: "#6B7FA3" }}>Interface, corpo de texto, dados, formulários</p>
-            </div>
-            <div className="text-right">
-              <p className="text-xs" style={{ color: "#4A5A78" }}>Google Fonts — Gratuita</p>
-              <p className="text-xs mt-1" style={{ color: "#4A5A78" }}>Variable font — pesos 100–900</p>
-            </div>
-          </div>
+      {/* ── SISTEMA DE TRÊS FONTES ── */}
+      <section style={{ padding: "3rem 5rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "2px" }}>
 
-          {/* Espécimen */}
-          <div className="space-y-6">
-            <div className="pb-6" style={{ borderBottom: "1px solid rgba(74,144,217,0.1)" }}>
-              <p className="text-xs mb-3" style={{ color: "#4A5A78" }}>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
-              <p className="text-xs mb-3" style={{ color: "#4A5A78" }}>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              <p className="text-xs" style={{ color: "#4A5A78" }}>0 1 2 3 4 5 6 7 8 9 . , ; : ! ? @ # % R$</p>
-            </div>
-
-            {/* Escalas */}
-            {[
-              { weight: "700", label: "Bold — Títulos, CTAs", size: "text-4xl", sample: "Automatize. Cresça. Domine." },
-              { weight: "600", label: "SemiBold — Subtítulos, cards", size: "text-2xl", sample: "Plataforma completa para semijoias" },
-              { weight: "500", label: "Medium — Labels, botões", size: "text-lg", sample: "Atendimento zero toque humano" },
-              { weight: "400", label: "Regular — Corpo de texto", size: "text-base", sample: "A Nexus Intelligence elimina o trabalho manual da sua operação, devolvendo tempo para quem importa." },
-              { weight: "300", label: "Light — Captions, metadados", size: "text-sm", sample: "93% de margem operacional · R$ 2.830/cliente/mês · 21 módulos integrados" },
-            ].map(({ weight, label, size, sample }) => (
-              <div key={weight} className="flex items-baseline gap-6">
-                <div className="w-36 flex-shrink-0">
-                  <p className="text-xs" style={{ color: "#4A5A78" }}>Inter {weight}</p>
-                  <p className="text-xs" style={{ color: "#2E3F5C" }}>{label}</p>
-                </div>
-                <p className={`${size} flex-1`}
-                  style={{ color: "#E8EDF5", fontWeight: weight, lineHeight: "1.4" }}>
-                  {sample}
-                </p>
+          {/* Syne */}
+          <div style={{ background: "#111827", padding: "2.5rem", borderRadius: "12px 0 0 12px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "2rem" }}>
+              <div>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", letterSpacing: "0.2em", color: "#F0B429", textTransform: "uppercase", margin: "0 0 6px" }}>Display</p>
+                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "28px", fontWeight: 800, color: "#FFFFFF", margin: 0, letterSpacing: "-0.02em" }}>Syne</p>
               </div>
-            ))}
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: "#4ADE80", background: "rgba(74,222,128,0.1)", padding: "3px 8px", borderRadius: "4px", border: "1px solid rgba(74,222,128,0.2)" }}>Google Fonts</span>
+            </div>
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1.5rem" }}>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, color: "#FFFFFF", lineHeight: 1, margin: "0 0 0.5rem", letterSpacing: "-0.03em" }}>Aa</p>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "13px", color: "#64748B", margin: "0 0 1.5rem", letterSpacing: "0.05em" }}>
+                A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+              </p>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#F0B429", margin: "0 0 0.5rem", letterSpacing: "-0.02em" }}>
+                Automatize.
+              </p>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "18px", fontWeight: 800, color: "#FFFFFF", margin: 0, letterSpacing: "-0.02em" }}>
+                Cresça. Domine.
+              </p>
+            </div>
+            <div style={{ marginTop: "1.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: "0 0 6px" }}>Pesos: 400 · 500 · 600 · 700 · 800</p>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: 0 }}>Uso: Títulos H1–H2, Hero copy, Momentos de impacto</p>
+            </div>
+          </div>
+
+          {/* Space Grotesk */}
+          <div style={{ background: "#0F1928", padding: "2.5rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "2rem" }}>
+              <div>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", letterSpacing: "0.2em", color: "#4A90D9", textTransform: "uppercase", margin: "0 0 6px" }}>Sub-heading</p>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: 700, color: "#FFFFFF", margin: 0, letterSpacing: "-0.02em" }}>Space Grotesk</p>
+              </div>
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: "#4ADE80", background: "rgba(74,222,128,0.1)", padding: "3px 8px", borderRadius: "4px", border: "1px solid rgba(74,222,128,0.2)" }}>Google Fonts</span>
+            </div>
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1.5rem" }}>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "48px", fontWeight: 700, color: "#FFFFFF", lineHeight: 1, margin: "0 0 0.5rem", letterSpacing: "-0.03em" }}>Aa</p>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", color: "#64748B", margin: "0 0 1.5rem", letterSpacing: "0.05em" }}>
+                A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+              </p>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "18px", fontWeight: 600, color: "#4A90D9", margin: "0 0 0.5rem" }}>
+                Plataforma para semijoias
+              </p>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 500, color: "#94A3B8", margin: 0 }}>
+                21 módulos · R$ 2.830/cliente
+              </p>
+            </div>
+            <div style={{ marginTop: "1.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: "0 0 6px" }}>Pesos: 300 · 400 · 500 · 600 · 700</p>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: 0 }}>Uso: H3–H4, Labels, Dados, Badges, Botões</p>
+            </div>
+          </div>
+
+          {/* Inter */}
+          <div style={{ background: "#111827", padding: "2.5rem", borderRadius: "0 12px 12px 0" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "2rem" }}>
+              <div>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", letterSpacing: "0.2em", color: "#94A3B8", textTransform: "uppercase", margin: "0 0 6px" }}>Body</p>
+                <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "28px", fontWeight: 600, color: "#FFFFFF", margin: 0, letterSpacing: "-0.01em" }}>Inter</p>
+              </div>
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: "#4ADE80", background: "rgba(74,222,128,0.1)", padding: "3px 8px", borderRadius: "4px", border: "1px solid rgba(74,222,128,0.2)" }}>Google Fonts</span>
+            </div>
+            <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1.5rem" }}>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "48px", fontWeight: 500, color: "#FFFFFF", lineHeight: 1, margin: "0 0 0.5rem" }}>Aa</p>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#64748B", margin: "0 0 1.5rem" }}>
+                A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+              </p>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 400, color: "#94A3B8", margin: 0, lineHeight: 1.7 }}>
+                A Nexus Intelligence elimina o trabalho manual da sua operação, devolvendo tempo para quem realmente importa.
+              </p>
+            </div>
+            <div style={{ marginTop: "1.5rem", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: "0 0 6px" }}>Pesos: 400 · 500 · 600</p>
+              <p style={{ fontSize: "11px", color: "#64748B", margin: 0 }}>Uso: Corpo, Descrições, Formulários, UI</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Fonte Display — para títulos grandes */}
-        <div className="mb-16 p-10 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-          <div className="flex items-start justify-between mb-8">
-            <div>
-              <p className="text-xs tracking-[0.2em] uppercase mb-1" style={{ color: "#4A90D9" }}>Fonte Display</p>
-              <h2 className="text-4xl font-bold tracking-tight" style={{ color: "#E8EDF5", letterSpacing: "0.05em" }}>
-                DM Sans
-              </h2>
-              <p className="text-sm mt-2" style={{ color: "#6B7FA3" }}>Títulos principais, hero sections, momentos de impacto</p>
-            </div>
-            <div className="text-right">
-              <p className="text-xs" style={{ color: "#4A5A78" }}>Google Fonts — Gratuita</p>
-              <p className="text-xs mt-1" style={{ color: "#4A5A78" }}>Pesos 300–800</p>
-            </div>
-          </div>
-
-          <div className="space-y-8">
-            <div style={{ borderBottom: "1px solid rgba(74,144,217,0.1)", paddingBottom: "2rem" }}>
-              <p className="text-7xl font-bold leading-none" style={{ color: "#E8EDF5", fontFamily: "system-ui", letterSpacing: "-0.02em" }}>
-                Zero
-              </p>
-              <p className="text-7xl font-bold leading-none" style={{ color: "#4A90D9", fontFamily: "system-ui", letterSpacing: "-0.02em" }}>
-                Toque.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-3xl font-semibold leading-tight mb-2" style={{ color: "#E8EDF5", letterSpacing: "-0.01em" }}>
-                Se um humano está fazendo isso hoje,
-              </p>
-              <p className="text-3xl font-semibold leading-tight" style={{ color: "#4A90D9", letterSpacing: "-0.01em" }}>
-                amanhã a plataforma faz.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Hierarquia do sistema */}
-        <div className="mb-16 p-10 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-          <p className="text-xs tracking-[0.25em] uppercase mb-8" style={{ color: "#4A90D9" }}>
-            Hierarquia Tipográfica
-          </p>
-          <div className="space-y-5">
+      {/* ── HIERARQUIA EM USO REAL ── */}
+      <section style={{ padding: "3rem 5rem", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#64748B", textTransform: "uppercase", marginBottom: "2rem" }}>
+          Hierarquia em Uso Real
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2px" }}>
+          {/* Escala dark */}
+          <div style={{ background: "#111827", borderRadius: "12px 0 0 12px", padding: "2.5rem" }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", letterSpacing: "0.2em", color: "#F0B429", textTransform: "uppercase", margin: "0 0 2rem" }}>Dark Mode</p>
             {[
-              { tag: "H1", size: "48px", weight: "700", lh: "1.15", ls: "-0.02em", usage: "Título de página, hero section" },
-              { tag: "H2", size: "36px", weight: "700", lh: "1.2", ls: "-0.01em", usage: "Seções principais, seção de módulos" },
-              { tag: "H3", size: "24px", weight: "600", lh: "1.3", ls: "0", usage: "Cards, subtítulos, grupos" },
-              { tag: "H4", size: "18px", weight: "600", lh: "1.4", ls: "0", usage: "Labels de seção, títulos de drawer" },
-              { tag: "Body", size: "16px", weight: "400", lh: "1.6", ls: "0", usage: "Texto corrido, descrições" },
-              { tag: "Small", size: "14px", weight: "400", lh: "1.5", ls: "0", usage: "Metadados, timestamps, labels" },
-              { tag: "Micro", size: "11px", weight: "500", lh: "1.4", ls: "0.08em", usage: "Tags, badges, upper-case labels" },
+              { tag: "H1", font: "Syne", size: "48px", weight: 800, ls: "-0.03em", color: "#FFFFFF", sample: "Zero Toque Humano." },
+              { tag: "H2", font: "Syne", size: "32px", weight: 700, ls: "-0.02em", color: "#FFFFFF", sample: "Plataforma de Semijoias" },
+              { tag: "H3", font: "Space Grotesk", size: "20px", weight: 600, ls: "-0.01em", color: "#E2E8F0", sample: "Atendimento automatizado 24h" },
+              { tag: "Label", font: "Space Grotesk", size: "11px", weight: 600, ls: "0.15em", color: "#F0B429", sample: "MÓDULO ATIVO — AMANDA IA" },
+              { tag: "Body", font: "Inter", size: "14px", weight: 400, ls: "0", color: "#94A3B8", sample: "Cada revendedora recebe comunicação automática no prazo certo." },
+              { tag: "Micro", font: "Space Grotesk", size: "11px", weight: 500, ls: "0.1em", color: "#64748B", sample: "Atualizado há 2 minutos · 87 revendedoras ativas" },
             ].map((item) => (
-              <div key={item.tag} className="flex items-center gap-6 py-3"
-                style={{ borderBottom: "1px solid rgba(30,42,69,0.8)" }}>
-                <div className="w-14 flex-shrink-0">
-                  <code className="text-xs px-2 py-1 rounded" style={{ background: "rgba(74,144,217,0.1)", color: "#7BB8F0" }}>
-                    {item.tag}
-                  </code>
-                </div>
-                <div className="w-20 flex-shrink-0">
-                  <p className="text-xs font-mono" style={{ color: "#4A90D9" }}>{item.size}</p>
-                </div>
-                <div className="w-16 flex-shrink-0">
-                  <p className="text-xs font-mono" style={{ color: "#4A5A78" }}>{item.weight}</p>
-                </div>
-                <div className="w-16 flex-shrink-0">
-                  <p className="text-xs font-mono" style={{ color: "#4A5A78" }}>LH {item.lh}</p>
-                </div>
-                <div className="flex-1">
-                  <p className="text-xs" style={{ color: "#6B7FA3" }}>{item.usage}</p>
-                </div>
+              <div key={item.tag} style={{ display: "flex", gap: "1.5rem", alignItems: "baseline", padding: "0.75rem 0", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+                <code style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: "#4A90D9", background: "rgba(74,144,217,0.1)", padding: "2px 6px", borderRadius: "3px", flexShrink: 0, width: "44px", textAlign: "center" }}>{item.tag}</code>
+                <p style={{ fontFamily: `'${item.font}', sans-serif`, fontSize: item.size, fontWeight: item.weight, letterSpacing: item.ls, color: item.color, margin: 0, lineHeight: 1.3 }}>{item.sample}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Escala light */}
+          <div style={{ background: "#F4F7FB", borderRadius: "0 12px 12px 0", padding: "2.5rem" }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", letterSpacing: "0.2em", color: "#D97706", textTransform: "uppercase", margin: "0 0 2rem" }}>Light Mode</p>
+            {[
+              { tag: "H1", font: "Syne", size: "48px", weight: 800, ls: "-0.03em", color: "#0A0F1E", sample: "Zero Toque Humano." },
+              { tag: "H2", font: "Syne", size: "32px", weight: 700, ls: "-0.02em", color: "#0A0F1E", sample: "Plataforma de Semijoias" },
+              { tag: "H3", font: "Space Grotesk", size: "20px", weight: 600, ls: "-0.01em", color: "#1E293B", sample: "Atendimento automatizado 24h" },
+              { tag: "Label", font: "Space Grotesk", size: "11px", weight: 600, ls: "0.15em", color: "#D97706", sample: "MÓDULO ATIVO — AMANDA IA" },
+              { tag: "Body", font: "Inter", size: "14px", weight: 400, ls: "0", color: "#475569", sample: "Cada revendedora recebe comunicação automática no prazo certo." },
+              { tag: "Micro", font: "Space Grotesk", size: "11px", weight: 500, ls: "0.1em", color: "#94A3B8", sample: "Atualizado há 2 minutos · 87 revendedoras ativas" },
+            ].map((item) => (
+              <div key={item.tag} style={{ display: "flex", gap: "1.5rem", alignItems: "baseline", padding: "0.75rem 0", borderBottom: "1px solid rgba(10,15,30,0.06)" }}>
+                <code style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: "#1A3A6B", background: "rgba(26,58,107,0.08)", padding: "2px 6px", borderRadius: "3px", flexShrink: 0, width: "44px", textAlign: "center" }}>{item.tag}</code>
+                <p style={{ fontFamily: `'${item.font}', sans-serif`, fontSize: item.size, fontWeight: item.weight, letterSpacing: item.ls, color: item.color, margin: 0, lineHeight: 1.3 }}>{item.sample}</p>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Tom de voz */}
-        <div className="p-10 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-          <p className="text-xs tracking-[0.25em] uppercase mb-6" style={{ color: "#4A90D9" }}>Tom de Voz</p>
-          <div className="grid grid-cols-2 gap-8">
-            <div>
-              <p className="text-sm font-semibold mb-4" style={{ color: "#10B981" }}>Use:</p>
-              <div className="space-y-3">
-                {[
-                  "Direto: \"Sua maleta foi gerada. Rastreie aqui.\"",
-                  "Afirmativo: \"Pagamento confirmado. Comissão calculada.\"",
-                  "Preciso: \"D+5: lembrete enviado. D+10: segundo contato.\"",
-                  "Humano: \"Boa semana, Ana. Suas revendedoras estão ativas.\"",
-                ].map((t) => (
-                  <p key={t} className="text-xs p-3 rounded-lg" style={{ background: "rgba(16,185,129,0.06)", color: "#A8B8D8", borderLeft: "2px solid #10B981" }}>
-                    {t}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-sm font-semibold mb-4" style={{ color: "#EF4444" }}>Evite:</p>
-              <div className="space-y-3">
-                {[
-                  "Técnico demais: \"Webhook triggered via n8n node\"",
-                  "Genérico: \"Processo executado com sucesso\"",
-                  "Frio: \"Operação ID #12847 concluída às 14:23:07\"",
-                  "Empolgado: \"Incrível!! Você arrasou hoje!! 🎉🎉🎉\"",
-                ].map((t) => (
-                  <p key={t} className="text-xs p-3 rounded-lg" style={{ background: "rgba(239,68,68,0.06)", color: "#A8B8D8", borderLeft: "2px solid #EF4444" }}>
-                    {t}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
+      {/* ── IMPACTO TIPOGRÁFICO ── */}
+      <section style={{ padding: "4rem 5rem", background: "#060B14", borderTop: "1px solid rgba(255,255,255,0.04)" }}>
+        <div style={{ maxWidth: "900px" }}>
+          <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.2em", color: "#F0B429", textTransform: "uppercase", margin: "0 0 2rem" }}>Momentos de Impacto</p>
+          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(3rem, 8vw, 6rem)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.04em", color: "#FFFFFF", margin: 0 }}>
+            Se um humano
+          </p>
+          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(3rem, 8vw, 6rem)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.04em", color: "#F0B429", margin: "0 0 1.5rem" }}>
+            está fazendo —
+          </p>
+          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(1.5rem, 3vw, 2.5rem)", fontWeight: 600, letterSpacing: "-0.02em", color: "#94A3B8", margin: 0 }}>
+            amanhã a plataforma faz melhor.
+          </p>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 }
