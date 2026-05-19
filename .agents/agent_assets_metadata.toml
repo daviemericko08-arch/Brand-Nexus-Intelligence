@@ -1,0 +1,56 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "FtcN4Gk8jLP1WuDb5ZdBG"
+uri = "file://exports/nexus-intelligence-brandbook.pdf"
+type = "pdf"
+title = "Nexus Intelligence — Brand Guidelines (PDF completo, 8 páginas)"
+
+[[outputs]]
+id = "wo0pSUPwDrSRr2TR8jRFB"
+uri = "file://exports/01-nexus-logo.jpg"
+type = "image"
+title = "01 — Logotipo & Símbolo"
+
+[[outputs]]
+id = "ivNYYI6eNS2xSIXxKilbm"
+uri = "file://exports/02-nexus-colors.jpg"
+type = "image"
+title = "02 — Paleta de Cores"
+
+[[outputs]]
+id = "0L3k_-odEytZPE5v0f2im"
+uri = "file://exports/03-nexus-typography.jpg"
+type = "image"
+title = "03 — Tipografia"
+
+[[outputs]]
+id = "MCjnL6NBJRbiSwdK8SynH"
+uri = "file://exports/04-nexus-icons.jpg"
+type = "image"
+title = "04 — Ícones & Sistema Visual"
+
+[[outputs]]
+id = "AKri-jLt3RPxtOf38DZYi"
+uri = "file://exports/05-nexus-brandbook.jpg"
+type = "image"
+title = "05 — Brand Guidelines (capa)"
+
+[[outputs]]
+id = "bEpSarVYj4H6yq37Z5rok"
+uri = "file://exports/06-ad-dor.jpg"
+type = "image"
+title = "Ad 1 — Dor (1080x1080)"
+
+[[outputs]]
+id = "sM4dSK54Kbq9h4ZLcYRkR"
+uri = "file://exports/07-ad-resultado.jpg"
+type = "image"
+title = "Ad 2 — Resultado 93% (1080x1080)"
+
+[[outputs]]
+id = "2ifLuazi_KKYEW5-ZbuZZ"
+uri = "file://exports/08-ad-identidade.jpg"
+type = "image"
+title = "Ad 3 — Identidade (1080x1080)"
