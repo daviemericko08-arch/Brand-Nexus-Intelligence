@@ -1,338 +1,304 @@
+const NexusSymbolNav = () => (
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <rect x="4" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+    <rect x="20" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+    <rect x="4" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+    <rect x="20" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+    <line x1="8" y1="6" x2="20" y2="6" stroke="#F0B429" strokeWidth="1.5"/>
+    <line x1="6" y1="8" x2="6" y2="20" stroke="#F0B429" strokeWidth="1.5"/>
+    <line x1="8" y1="22" x2="20" y2="22" stroke="#F0B429" strokeWidth="1.5"/>
+    <line x1="22" y1="8" x2="22" y2="20" stroke="#F0B429" strokeWidth="1.5"/>
+    <line x1="8" y1="8" x2="20" y2="20" stroke="#F0B429" strokeWidth="1" opacity="0.5"/>
+  </svg>
+);
+
 export function BrandBook() {
+  const T = {
+    amber:      "#F0B429",
+    amberLight: "#FDD17A",
+    amberDark:  "#B88A0F",
+    navyDeep:   "#060C1A",
+    navyMid:    "#0D1C35",
+    navyCard:   "#111E38",
+    navyBorder: "#1C2E50",
+    teal:       "#2A9D8F",
+    tealLight:  "#3BBCAD",
+    offwhite:   "#F5F4F0",
+    grayLight:  "#E8E6E0",
+    textWhite:  "#FFFFFF",
+    textOff:    "#C8C5BC",
+    textMuted:  "#6B6860",
+  };
+
   return (
-    <div className="min-h-screen"
-      style={{ background: "#0A0F1E", fontFamily: "'Inter', system-ui, sans-serif", color: "#E8EDF5" }}>
+    <div style={{ fontFamily: "'Inter', system-ui, sans-serif", background: T.navyDeep, color: T.textWhite, minHeight: "100vh" }}>
 
-      {/* CAPA */}
-      <section className="min-h-screen flex flex-col justify-between p-16 relative overflow-hidden">
-        {/* Grade de fundo */}
-        <svg className="absolute inset-0 w-full h-full opacity-5" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice">
-          {Array.from({ length: 20 }).map((_, i) => (
-            <line key={`v${i}`} x1={i * 68} y1="0" x2={i * 68} y2="900" stroke="#4A90D9" strokeWidth="0.5" />
-          ))}
-          {Array.from({ length: 14 }).map((_, i) => (
-            <line key={`h${i}`} x1="0" y1={i * 68} x2="1280" y2={i * 68} stroke="#4A90D9" strokeWidth="0.5" />
-          ))}
-          {/* Nós nodais */}
-          {[200, 400, 800, 1000].map((x) =>
-            [180, 360, 540, 720].map((y) => (
-              <circle key={`n${x}${y}`} cx={x} cy={y} r="2" fill="#4A90D9" opacity="0.6" />
-            ))
-          )}
-        </svg>
-
-        <div className="relative z-10">
-          <p className="text-xs tracking-[0.4em] uppercase" style={{ color: "#4A90D9" }}>Manual de Identidade Visual</p>
+      {/* ── NAV ── */}
+      <nav style={{ position: "sticky", top: 0, zIndex: 100, background: "rgba(6,12,26,0.92)", backdropFilter: "blur(12px)", borderBottom: `1px solid ${T.navyBorder}`, padding: "0 4rem", height: "56px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "14px", letterSpacing: "0.12em", color: T.textWhite }}>
+          <NexusSymbolNav />
+          NEXUS INTELLIGENCE
         </div>
+        <div style={{ display: "flex", gap: "28px" }}>
+          {["Cores", "Tipo", "Hierarquia", "Componentes", "Voz"].map(label => (
+            <span key={label} style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "12px", color: T.textMuted, letterSpacing: "0.04em", cursor: "pointer" }}>{label}</span>
+          ))}
+        </div>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", padding: "4px 10px", background: T.navyCard, border: `1px solid ${T.navyBorder}`, borderRadius: "4px", color: T.amber, letterSpacing: "0.08em" }}>v2.0</span>
+      </nav>
 
-        <div className="relative z-10">
-          {/* Logo grande na capa */}
-          <svg width="480" height="120" viewBox="0 0 320 80" fill="none" className="mb-12">
-            <circle cx="28" cy="40" r="4" fill="#4A90D9" />
-            <circle cx="56" cy="16" r="3" fill="#7BB8F0" />
-            <circle cx="56" cy="64" r="3" fill="#7BB8F0" />
-            <circle cx="84" cy="40" r="4" fill="#4A90D9" />
-            <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-            <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="3" strokeLinecap="round" />
-            <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-            <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-            <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="28" cy="16" r="3" fill="#7BB8F0" /><circle cx="28" cy="64" r="3" fill="#7BB8F0" />
-            <circle cx="84" cy="16" r="3" fill="#7BB8F0" /><circle cx="84" cy="64" r="3" fill="#7BB8F0" />
-            <circle cx="56" cy="40" r="36" stroke="#4A90D9" strokeWidth="1" strokeDasharray="4 6" opacity="0.3" fill="none" />
-            <text x="108" y="32" fontFamily="'Inter', system-ui" fontSize="24" fontWeight="700" letterSpacing="3" fill="#E8EDF5">NEXUS</text>
-            <text x="108" y="56" fontFamily="'Inter', system-ui" fontSize="11" fontWeight="400" letterSpacing="5" fill="#4A90D9">INTELLIGENCE</text>
-            <line x1="108" y1="38" x2="220" y2="38" stroke="#4A90D9" strokeWidth="0.5" opacity="0.5" />
-          </svg>
-          <h1 className="text-6xl font-bold leading-none mb-4" style={{ letterSpacing: "-0.02em" }}>
-            Brand<br />Guidelines
+      {/* ── HERO ── */}
+      <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "8rem 5rem 5rem", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 50% at 70% 40%, rgba(240,180,41,0.05) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(42,157,143,0.04) 0%, transparent 60%)" }} />
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(rgba(28,46,80,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(28,46,80,0.25) 1px, transparent 1px)`, backgroundSize: "60px 60px" }} />
+        <div style={{ position: "relative", zIndex: 2, maxWidth: "900px" }}>
+          <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", color: T.amber, margin: "0 0 2rem" }}>Brand Guide 2025 — Versão 2.0</p>
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(72px,10vw,140px)", fontWeight: 800, lineHeight: 0.92, letterSpacing: "-0.02em", margin: "0 0 1rem" }}>
+            Nexus<br /><span style={{ color: T.amber }}>Intel</span><br />ligence
           </h1>
-          <p style={{ color: "#6B7FA3" }} className="text-lg">Versão 1.0 — Janeiro 2025</p>
-        </div>
-
-        <div className="relative z-10 flex justify-between items-end">
-          <p className="text-sm italic" style={{ color: "#4A5A78" }}>
-            "Automação que devolve tempo para quem importa"
+          <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "18px", fontWeight: 300, color: T.textOff, marginTop: "2rem", maxWidth: "480px", lineHeight: 1.6, letterSpacing: "0.01em" }}>
+            Sistema de identidade visual completo. Paleta ampliada, hierarquia tipográfica com impacto real e linguagem semântica de cores.
           </p>
-          <p className="text-xs tracking-widest uppercase" style={{ color: "#2E3F5C" }}>nexusintelligence.com.br</p>
+          <div style={{ marginTop: "4rem", display: "flex", gap: "3rem", alignItems: "center" }}>
+            <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: T.amber, background: "rgba(240,180,41,0.1)", padding: "5px 12px", borderRadius: "20px" }}>Versão 2.0</span>
+            <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "12px", color: T.textMuted, letterSpacing: "0.08em" }}>Semijoias · SaaS · Automação</span>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <div style={{ height: "2px", background: "linear-gradient(90deg, #4A90D9, transparent)" }} />
+      {/* ── CORES ── */}
+      <section style={{ background: T.navyDeep, padding: "5rem", borderTop: `1px solid ${T.navyBorder}` }}>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: T.amber, display: "block", marginBottom: "1.5rem" }}>01 — Sistema de cores</span>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05, margin: "0 0 1rem" }}>Paleta <span style={{ color: T.amber }}>expandida</span></h2>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "16px", lineHeight: 1.7, color: T.textMuted, maxWidth: "520px", margin: "0 0 3.5rem" }}>De 5 para 9 tokens com semântica clara. Cada cor tem significado operacional.</p>
 
-      {/* SEÇÃO 1 — ESSÊNCIA DA MARCA */}
-      <section className="py-20 px-16">
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: "#4A90D9" }}>01 — Essência</p>
-        <h2 className="text-4xl font-bold mb-16" style={{ letterSpacing: "-0.02em" }}>A Alma da Marca</h2>
-
-        <div className="grid grid-cols-3 gap-6 mb-16">
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Primárias</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px", marginBottom: "2.5rem" }}>
           {[
-            {
-              label: "Missão",
-              content: "Eliminar o trabalho manual de empresas de semijoias, devolvendo tempo para os donos crescerem.",
-              accent: "#4A90D9"
-            },
-            {
-              label: "Visão",
-              content: "Ser a infraestrutura operacional padrão do segmento de semijoias no Brasil.",
-              accent: "#7BB8F0"
-            },
-            {
-              label: "Promessa",
-              content: "Se um humano está fazendo hoje, amanhã a plataforma faz — melhor, mais rápido, sem erro.",
-              accent: "#F0C857"
-            }
-          ].map((item) => (
-            <div key={item.label} className="p-8 rounded-2xl" style={{ background: "#0D1525", borderTop: `3px solid ${item.accent}` }}>
-              <p className="text-xs tracking-[0.2em] uppercase mb-4" style={{ color: item.accent }}>{item.label}</p>
-              <p className="text-base leading-relaxed" style={{ color: "#A8B8D8" }}>{item.content}</p>
+            { hex: T.amber,   name: "Âmbar Action", use: "CTAs, palavras de impacto, acento principal" },
+            { hex: T.navyMid, name: "Navy Mid",     use: "Fundo de seções escuras, cards, surfaces" },
+            { hex: T.offwhite,name: "Off-white",    use: "Seções claras — cria ritmo e contraste", border: true },
+          ].map(s => (
+            <div key={s.hex} style={{ borderRadius: "12px", overflow: "hidden", border: `1px solid ${T.navyBorder}` }}>
+              <div style={{ background: s.hex, height: "100px", borderBottom: s.border ? `1px solid ${T.grayLight}` : "none" }} />
+              <div style={{ background: T.navyCard, padding: "1rem 1.25rem" }}>
+                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "13px", fontWeight: 700, color: T.textWhite, margin: "0 0 3px" }}>{s.name}</p>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", color: T.textMuted, margin: "0 0 3px", letterSpacing: "0.06em" }}>{s.hex}</p>
+                <p style={{ fontSize: "11px", color: T.textMuted, margin: 0 }}>{s.use}</p>
+              </div>
             </div>
           ))}
         </div>
 
-        {/* Arquétipos */}
-        <div className="grid grid-cols-2 gap-6">
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Secundárias</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "12px", marginBottom: "3rem" }}>
           {[
-            {
-              archetype: "O Sábio",
-              sub: "Primário",
-              desc: "Conhecimento superior, precisão, inteligência que guia. A marca sabe o que o cliente não sabe — e entrega isso como resultado.",
-              keywords: ["Preciso", "Confiável", "Especialista", "Visionário"]
-            },
-            {
-              archetype: "O Governante",
-              sub: "Secundário",
-              desc: "Ordem sobre o caos, controle total dos processos. Quem usa Nexus não precisa controlar nada manualmente — o sistema governa.",
-              keywords: ["Controle", "Autoridade", "Liderança", "Resultados"]
-            }
-          ].map((a) => (
-            <div key={a.archetype} className="p-8 rounded-2xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.15)" }}>
-              <div className="flex items-start justify-between mb-4">
-                <h3 className="text-xl font-bold">{a.archetype}</h3>
-                <span className="text-xs px-2 py-1 rounded" style={{ background: "rgba(74,144,217,0.1)", color: "#7BB8F0" }}>{a.sub}</span>
-              </div>
-              <p className="text-sm leading-relaxed mb-5" style={{ color: "#6B7FA3" }}>{a.desc}</p>
-              <div className="flex flex-wrap gap-2">
-                {a.keywords.map((k) => (
-                  <span key={k} className="text-xs px-3 py-1 rounded-full" style={{ background: "rgba(74,144,217,0.08)", color: "#4A90D9", border: "1px solid rgba(74,144,217,0.2)" }}>
-                    {k}
-                  </span>
-                ))}
+            { hex: T.amberLight, name: "Âmbar Light", use: "Hover, badges" },
+            { hex: T.teal,       name: "Teal IA",     use: "Amanda, IA" },
+            { hex: T.navyDeep,   name: "Navy Deep",   use: "Fundo hero" },
+            { hex: T.grayLight,  name: "Gray Light",  use: "Dividers claros" },
+            { hex: T.navyBorder, name: "Navy Border", use: "Borders" },
+          ].map(s => (
+            <div key={s.hex} style={{ borderRadius: "10px", overflow: "hidden", border: `1px solid ${T.navyBorder}` }}>
+              <div style={{ background: s.hex, height: "70px", borderBottom: s.hex === T.grayLight ? `1px solid ${T.navyBorder}` : "none" }} />
+              <div style={{ background: T.navyCard, padding: "10px 12px" }}>
+                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "12px", fontWeight: 700, color: T.textWhite, margin: "0 0 2px" }}>{s.name}</p>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", color: T.textMuted, margin: "0 0 2px" }}>{s.hex}</p>
+                <p style={{ fontSize: "10px", color: T.textMuted, margin: 0 }}>{s.use}</p>
               </div>
             </div>
           ))}
         </div>
-      </section>
 
-      <div style={{ height: "1px", background: "rgba(74,144,217,0.1)", margin: "0 4rem" }} />
-
-      {/* SEÇÃO 2 — LOGOTIPO */}
-      <section className="py-20 px-16">
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: "#4A90D9" }}>02 — Logotipo</p>
-        <h2 className="text-4xl font-bold mb-16" style={{ letterSpacing: "-0.02em" }}>O Símbolo e o Nome</h2>
-
-        <div className="grid grid-cols-2 gap-12 mb-12">
-          <div className="p-12 rounded-2xl flex items-center justify-center" style={{ background: "#0D1525" }}>
-            <svg width="300" height="80" viewBox="0 0 320 80" fill="none">
-              <circle cx="28" cy="40" r="4" fill="#4A90D9" /><circle cx="56" cy="16" r="3" fill="#7BB8F0" />
-              <circle cx="56" cy="64" r="3" fill="#7BB8F0" /><circle cx="84" cy="40" r="4" fill="#4A90D9" />
-              <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-              <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="3" strokeLinecap="round" />
-              <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-              <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-              <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-              <circle cx="28" cy="16" r="3" fill="#7BB8F0" /><circle cx="28" cy="64" r="3" fill="#7BB8F0" />
-              <circle cx="84" cy="16" r="3" fill="#7BB8F0" /><circle cx="84" cy="64" r="3" fill="#7BB8F0" />
-              <circle cx="56" cy="40" r="36" stroke="#4A90D9" strokeWidth="1" strokeDasharray="4 6" opacity="0.3" fill="none" />
-              <text x="108" y="32" fontFamily="'Inter', system-ui" fontSize="24" fontWeight="700" letterSpacing="3" fill="#E8EDF5">NEXUS</text>
-              <text x="108" y="56" fontFamily="'Inter', system-ui" fontSize="11" fontWeight="400" letterSpacing="5" fill="#4A90D9">INTELLIGENCE</text>
-              <line x1="108" y1="38" x2="220" y2="38" stroke="#4A90D9" strokeWidth="0.5" opacity="0.5" />
-            </svg>
-          </div>
-          <div className="flex flex-col justify-center gap-6">
-            <div>
-              <p className="text-xs tracking-[0.2em] uppercase mb-2" style={{ color: "#4A90D9" }}>Área de Proteção</p>
-              <p className="text-sm leading-relaxed" style={{ color: "#6B7FA3" }}>
-                Mantenha um espaço equivalente à altura da letra "N" do símbolo em todos os lados do logotipo. Nunca posicione outros elementos dentro dessa área.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs tracking-[0.2em] uppercase mb-2" style={{ color: "#4A90D9" }}>Tamanho Mínimo</p>
-              <p className="text-sm leading-relaxed" style={{ color: "#6B7FA3" }}>
-                Digital: 120px de largura. Impresso: 30mm. Abaixo desses tamanhos, use apenas o símbolo isolado.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs tracking-[0.2em] uppercase mb-2" style={{ color: "#EF4444" }}>Nunca fazer:</p>
-              <div className="space-y-2">
-                {[
-                  "Distorcer ou rotacionar o logotipo",
-                  "Alterar as cores para fora da paleta aprovada",
-                  "Adicionar sombras, contornos ou efeitos",
-                  "Colocar sobre fundos com baixo contraste",
-                  "Usar versões desatualizadas ou não aprovadas"
-                ].map((rule) => (
-                  <p key={rule} className="text-xs flex items-center gap-2" style={{ color: "#6B7FA3" }}>
-                    <span style={{ color: "#EF4444" }}>✕</span> {rule}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ height: "1px", background: "rgba(74,144,217,0.1)", margin: "0 4rem" }} />
-
-      {/* SEÇÃO 3 — APLICAÇÕES */}
-      <section className="py-20 px-16">
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: "#4A90D9" }}>03 — Aplicações</p>
-        <h2 className="text-4xl font-bold mb-16" style={{ letterSpacing: "-0.02em" }}>A Marca em Contexto</h2>
-
-        <div className="grid grid-cols-3 gap-6 mb-8">
-          {/* WhatsApp */}
-          <div className="rounded-2xl overflow-hidden" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.1)" }}>
-            <div className="p-4 flex items-center gap-3" style={{ borderBottom: "1px solid rgba(74,144,217,0.1)" }}>
-              <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: "#1A3A6B" }}>
-                <svg width="20" height="20" viewBox="0 0 112 80" fill="none">
-                  <circle cx="28" cy="40" r="5" fill="#4A90D9" />
-                  <circle cx="56" cy="16" r="4" fill="#7BB8F0" /><circle cx="56" cy="64" r="4" fill="#7BB8F0" />
-                  <circle cx="84" cy="40" r="5" fill="#4A90D9" />
-                  <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="4" strokeLinecap="round" />
-                  <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="4" strokeLinecap="round" />
-                  <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="4" strokeLinecap="round" />
-                  <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="4" strokeLinecap="round" />
-                  <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs font-semibold" style={{ color: "#E8EDF5" }}>Amanda · Nexus</p>
-                <p className="text-xs" style={{ color: "#10B981" }}>online</p>
-              </div>
-            </div>
-            <div className="p-4 space-y-3">
-              <div className="ml-4 p-3 rounded-xl rounded-tl-sm text-xs leading-relaxed max-w-xs" style={{ background: "#1E2A45", color: "#A8B8D8" }}>
-                Olá! Sou a Amanda da Nexus Intelligence. Sua maleta #247 foi confirmada. Rastreamento ativo. 📦
-              </div>
-              <div className="mr-4 p-3 rounded-xl rounded-tr-sm text-xs text-right ml-auto max-w-xs" style={{ background: "#1A3A6B", color: "#E8EDF5" }}>
-                Perfeito! Quantas peças foram?
-              </div>
-            </div>
-            <p className="text-xs text-center pb-3" style={{ color: "#2E3F5C" }}>Atendimento via WhatsApp</p>
-          </div>
-
-          {/* App Card */}
-          <div className="rounded-2xl overflow-hidden" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.1)" }}>
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <svg width="80" height="22" viewBox="0 0 320 80" fill="none">
-                  <circle cx="28" cy="40" r="4" fill="#4A90D9" /><circle cx="56" cy="16" r="3" fill="#7BB8F0" />
-                  <circle cx="56" cy="64" r="3" fill="#7BB8F0" /><circle cx="84" cy="40" r="4" fill="#4A90D9" />
-                  <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                  <text x="96" y="48" fontFamily="'Inter', system-ui" fontSize="32" fontWeight="700" letterSpacing="2" fill="#E8EDF5">NEXUS</text>
-                </svg>
-                <p className="text-xs" style={{ color: "#4A5A78" }}>Dashboard</p>
-              </div>
-              {[
-                { label: "Revendedoras ativas", value: "87", up: true },
-                { label: "Faturamento mês", value: "R$ 142.840", up: true },
-                { label: "Inadimplentes", value: "3", up: false },
-              ].map((m) => (
-                <div key={m.label} className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid rgba(30,42,69,0.8)" }}>
-                  <p className="text-xs" style={{ color: "#6B7FA3" }}>{m.label}</p>
-                  <p className="text-sm font-semibold" style={{ color: m.up ? "#10B981" : "#EF4444" }}>{m.value}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-center pb-3" style={{ color: "#2E3F5C" }}>Interface da plataforma</p>
-          </div>
-
-          {/* Cartão / papel */}
-          <div className="rounded-2xl overflow-hidden" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.1)" }}>
-            <div className="p-6">
-              <div className="rounded-xl p-6 mb-4" style={{ background: "linear-gradient(135deg, #1A3A6B 0%, #0D1525 100%)", border: "1px solid rgba(74,144,217,0.2)", aspectRatio: "1.6" }}>
-                <div className="flex flex-col justify-between h-full">
-                  <svg width="70" height="18" viewBox="0 0 320 80" fill="none">
-                    <circle cx="28" cy="40" r="4" fill="#4A90D9" /><circle cx="56" cy="16" r="3" fill="#7BB8F0" />
-                    <circle cx="56" cy="64" r="3" fill="#7BB8F0" /><circle cx="84" cy="40" r="4" fill="#4A90D9" />
-                    <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                    <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-                    <text x="96" y="48" fontFamily="'Inter', system-ui" fontSize="30" fontWeight="700" letterSpacing="2" fill="#E8EDF5">NEXUS</text>
-                  </svg>
-                  <div>
-                    <p className="text-xs font-medium" style={{ color: "#E8EDF5" }}>Ana Silva</p>
-                    <p className="text-xs" style={{ color: "#4A90D9" }}>Fundadora & CEO</p>
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs" style={{ color: "#4A5A78" }}>ana@nexusintelligence.com.br</p>
-            </div>
-            <p className="text-xs text-center pb-3" style={{ color: "#2E3F5C" }}>Cartão de visita digital</p>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ height: "1px", background: "rgba(74,144,217,0.1)", margin: "0 4rem" }} />
-
-      {/* SEÇÃO 4 — TOM DE VOZ & MENSAGENS */}
-      <section className="py-20 px-16">
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: "#4A90D9" }}>04 — Mensagem</p>
-        <h2 className="text-4xl font-bold mb-16" style={{ letterSpacing: "-0.02em" }}>O Que Dizemos e Como Dizemos</h2>
-
-        {/* Taglines principais */}
-        <div className="mb-12 space-y-4">
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Semântica — cada cor tem um papel</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0, borderRadius: "12px", overflow: "hidden", border: `1px solid ${T.navyBorder}` }}>
           {[
-            { line: "Automação que devolve tempo para quem importa.", type: "Tagline principal" },
-            { line: "Se um humano está fazendo isso hoje, amanhã a plataforma faz.", type: "Manifesto" },
-            { line: "Zero toque humano. 100% resultado.", type: "Slogan de produto" },
-            { line: "21 módulos. Um sistema. Nenhuma intervenção.", type: "Proposta de valor" },
-          ].map((item) => (
-            <div key={item.type} className="flex items-baseline gap-8 p-6 rounded-xl" style={{ background: "#0D1525" }}>
-              <p className="text-xs w-36 flex-shrink-0 tracking-[0.15em] uppercase" style={{ color: "#4A5A78" }}>{item.type}</p>
-              <p className="text-lg font-medium" style={{ color: "#E8EDF5" }}>{item.line}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Personalidade da marca */}
-        <div className="grid grid-cols-4 gap-4">
-          {[
-            { trait: "Precisa", opp: "Não vaga", desc: "Cada mensagem tem um dado, um resultado ou uma ação específica." },
-            { trait: "Direta", opp: "Não prolíxa", desc: "Uma frase quando cabem dez. O cliente lê e entende em 3 segundos." },
-            { trait: "Empoderada", opp: "Não arrogante", desc: "Fala de superioridade pelos resultados, nunca pela tecnologia." },
-            { trait: "Humana", opp: "Não robótica", desc: "A IA fala como pessoa. Nunca como log de sistema." },
-          ].map((p) => (
-            <div key={p.trait} className="p-6 rounded-xl" style={{ background: "#0D1525", border: "1px solid rgba(74,144,217,0.1)" }}>
-              <p className="text-base font-bold mb-1" style={{ color: "#E8EDF5" }}>{p.trait}</p>
-              <p className="text-xs mb-3" style={{ color: "#EF4444" }}>— {p.opp}</p>
-              <p className="text-xs leading-relaxed" style={{ color: "#6B7FA3" }}>{p.desc}</p>
+            { dot: T.amber,    title: "Âmbar = Ação",        desc: "CTAs, chamadas para ação, palavras-chave nos headlines, números de impacto." },
+            { dot: T.navyMid,  title: "Navy = Estrutura",    desc: "Fundos, cards, containers. Base sólida — confiança, seriedade, profundidade.", border: true },
+            { dot: T.teal,     title: "Teal = Inteligência", desc: "Amanda IA, automações, módulos inteligentes, status de sistema ativo.", border: true },
+            { dot: T.offwhite, title: "Off-white = Clareza", desc: "Seções de conteúdo. Cria respiração e contraste no ritmo visual.", border: true },
+          ].map((b) => (
+            <div key={b.title} style={{ padding: "1.5rem", background: T.navyCard, borderRight: b.border ? `1px solid ${T.navyBorder}` : "none" }}>
+              <div style={{ width: 12, height: 12, borderRadius: "50%", background: b.dot, marginBottom: "0.75rem", border: b.dot === T.navyMid ? `2px solid ${T.navyBorder}` : "none" }} />
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "12px", fontWeight: 700, color: T.textWhite, margin: "0 0 6px" }}>{b.title}</p>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: T.textMuted, margin: 0, lineHeight: 1.6 }}>{b.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* RODAPÉ */}
-      <section className="py-12 px-16 flex items-center justify-between" style={{ borderTop: "1px solid rgba(74,144,217,0.1)" }}>
-        <svg width="100" height="26" viewBox="0 0 320 80" fill="none">
-          <circle cx="28" cy="40" r="4" fill="#4A90D9" />
-          <circle cx="56" cy="16" r="3" fill="#7BB8F0" /><circle cx="56" cy="64" r="3" fill="#7BB8F0" />
-          <circle cx="84" cy="40" r="4" fill="#4A90D9" />
-          <line x1="28" y1="40" x2="56" y2="16" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-          <line x1="56" y1="16" x2="56" y2="64" stroke="#7BB8F0" strokeWidth="3" strokeLinecap="round" />
-          <line x1="56" y1="64" x2="84" y2="40" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-          <line x1="28" y1="16" x2="28" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-          <line x1="84" y1="16" x2="84" y2="64" stroke="#4A90D9" strokeWidth="3" strokeLinecap="round" />
-          <text x="96" y="48" fontFamily="'Inter', system-ui" fontSize="30" fontWeight="700" letterSpacing="2" fill="#E8EDF5">NEXUS</text>
-        </svg>
-        <p className="text-xs tracking-widest uppercase" style={{ color: "#2E3F5C" }}>Brand Guidelines v1.0 — Confidencial</p>
+      {/* ── TIPOGRAFIA — FUNDO CLARO ── */}
+      <section style={{ background: T.offwhite, padding: "5rem", color: T.navyDeep }}>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: T.amberDark, display: "block", marginBottom: "1.5rem" }}>02 — Tipografia</span>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05, color: T.navyDeep, margin: "0 0 1rem" }}>Três fontes, <span style={{ color: T.amberDark }}>três papéis</span></h2>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "16px", lineHeight: 1.7, color: T.textMuted, maxWidth: "520px", margin: "0 0 3.5rem" }}>Cada fonte tem responsabilidade exclusiva. Misturar os papéis destrói a hierarquia.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "16px" }}>
+          {[
+            { label: "Display", badge: "H1–H2", badgeBg: "rgba(176,134,15,0.12)", badgeColor: T.amberDark, sampleText: "Syne", sampleFont: "'Syne'", weight: 800, line1: "Automatize.", line2: "Cresça. Domine.", line2Color: T.amberDark, info: "Peso: 700 · 800 — Impacto puro" },
+            { label: "Sub-heading", badge: "H3 · Labels", badgeBg: "rgba(42,157,143,0.1)", badgeColor: T.teal, sampleText: "SG", sampleFont: "'Space Grotesk'", weight: 600, line1: "Plataforma para semijoias", line2: "21 módulos · R$ 2.830/cliente", line2Color: "#666", info: "Peso: 300 · 400 · 500 · 600 — Clareza" },
+            { label: "Body", badge: "Corpo · UI", badgeBg: "rgba(13,28,53,0.08)", badgeColor: T.navyMid, sampleText: "Inter", sampleFont: "'Inter'", weight: 300, line1: "A Nexus elimina o trabalho manual, devolvendo tempo para quem realmente importa.", line2: null, line2Color: "", info: "Peso: 400 · 500 — Leitura fluida" },
+          ].map(f => (
+            <div key={f.label} style={{ borderRadius: "16px", overflow: "hidden", border: `1px solid ${T.grayLight}` }}>
+              <div style={{ padding: "14px 22px", background: T.grayLight, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: T.textMuted }}>{f.label}</span>
+                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, padding: "3px 10px", borderRadius: "20px", background: f.badgeBg, color: f.badgeColor, letterSpacing: "0.08em", textTransform: "uppercase" }}>{f.badge}</span>
+              </div>
+              <div style={{ padding: "2rem", background: "#FFFFFF" }}>
+                <p style={{ fontFamily: f.sampleFont, fontSize: "52px", fontWeight: f.weight, lineHeight: 0.9, color: T.navyDeep, letterSpacing: "-0.02em", margin: "0 0 1.25rem" }}>{f.sampleText}</p>
+                <hr style={{ border: "none", borderTop: `1px solid ${T.grayLight}`, margin: "0 0 1.25rem" }} />
+                <p style={{ fontFamily: f.sampleFont, fontSize: "15px", fontWeight: f.weight > 400 ? 700 : 400, color: T.navyDeep, margin: f.line2 ? "0 0 4px" : 0, lineHeight: 1.6 }}>{f.line1}</p>
+                {f.line2 && <p style={{ fontFamily: f.sampleFont, fontSize: "14px", fontWeight: 400, color: f.line2Color, margin: 0 }}>{f.line2}</p>}
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", color: T.textMuted, marginTop: "1.25rem" }}>{f.info}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
+
+      {/* ── HIERARQUIA — NAVY MID ── */}
+      <section style={{ background: T.navyMid, padding: "5rem", borderTop: `1px solid ${T.navyBorder}` }}>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: T.amber, display: "block", marginBottom: "1.5rem" }}>03 — Hierarquia tipográfica</span>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05, margin: "0 0 1rem" }}>Saltos <span style={{ color: T.amber }}>radicais</span></h2>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "16px", lineHeight: 1.7, color: T.textMuted, maxWidth: "520px", margin: "0 0 3rem" }}>A diferença entre display e body deve ser chocante. É isso que cria presença de marca.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "2.5rem" }}>
+          <div style={{ background: T.navyCard, borderRadius: "16px", padding: "3rem", border: `1px solid ${T.navyBorder}` }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: T.amber, margin: "0 0 1rem" }}>Módulo Ativo — Amanda IA</p>
+            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px,5.5vw,96px)", fontWeight: 800, lineHeight: 0.9, letterSpacing: "-0.03em", margin: "0 0 1rem" }}>
+              Zero<br /><span style={{ color: T.amber }}>Toque</span><br />Humano.
+            </h1>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "22px", fontWeight: 700, color: T.textOff, margin: "0 0 0.75rem" }}>Plataforma de Semijoias</p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: T.textMuted, lineHeight: 1.7, margin: 0 }}>Cada revendedora recebe comunicação automática no prazo certo. Sem intervenção humana.</p>
+          </div>
+          <div style={{ background: T.offwhite, borderRadius: "16px", padding: "3rem" }}>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase", color: T.amberDark, margin: "0 0 1rem" }}>Resultado comprovado</p>
+            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(56px,5.5vw,96px)", fontWeight: 800, lineHeight: 0.9, letterSpacing: "-0.03em", color: T.navyDeep, margin: "0 0 1rem" }}>
+              R$<span style={{ color: T.amberDark }}>2.830</span><br />/mês
+            </h1>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "22px", fontWeight: 700, color: T.navyMid, margin: "0 0 0.75rem" }}>por cliente ativo</p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#555350", lineHeight: 1.7, margin: 0 }}>Mensalidade + serviços recorrentes. O cliente vê R$ 1.500. Você recebe R$ 2.830.</p>
+          </div>
+        </div>
+        {/* Escala */}
+        <div style={{ background: T.navyCard, border: `1px solid ${T.navyBorder}`, borderRadius: "12px", padding: "2rem" }}>
+          {[
+            { tag: "H1 Display", font: "'Syne'", size: "64px", weight: 800, color: T.textWhite, sample: "96–140px" },
+            { tag: "H2", font: "'Syne'", size: "36px", weight: 700, color: T.textOff, sample: "40–48px" },
+            { tag: "H3 Label", font: "'Space Grotesk'", size: "18px", weight: 600, color: T.amber, sample: "24px · uppercase" },
+            { tag: "Body", font: "'Inter'", size: "16px", weight: 400, color: T.textMuted, sample: "16px · weight 400 · line-height 1.7" },
+            { tag: "Micro", font: "'Inter'", size: "12px", weight: 400, color: T.textMuted, sample: "12px · uppercase · letter-spacing · labels" },
+          ].map((r, i) => (
+            <div key={r.tag} style={{ display: "flex", alignItems: "baseline", gap: "24px", padding: "12px 0", borderBottom: i < 4 ? `1px solid ${T.navyBorder}` : "none" }}>
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", color: T.textMuted, minWidth: "80px", letterSpacing: "0.08em" }}>{r.tag}</span>
+              <span style={{ fontFamily: r.font, fontSize: r.size, fontWeight: r.weight, lineHeight: 1, color: r.color }}>{r.sample}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── IMPACT MOMENT ── */}
+      <div style={{ background: T.navyDeep, padding: "6rem 5rem", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", bottom: "-20%", right: "-10%", width: "500px", height: "500px", borderRadius: "50%", background: "radial-gradient(circle, rgba(240,180,41,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ fontFamily: "'Syne', sans-serif", fontSize: "clamp(40px,5.5vw,90px)", fontWeight: 800, lineHeight: 1, letterSpacing: "-0.02em", position: "relative", zIndex: 2 }}>
+          <span style={{ color: T.textWhite }}>Se um humano</span><br />
+          <span style={{ color: T.amber }}>está fazendo —</span><br />
+          <span style={{ color: "rgba(255,255,255,0.15)" }}>amanhã</span>
+          <span style={{ color: T.textWhite }}> a plataforma</span><br />
+          <span style={{ color: T.textWhite }}>faz </span>
+          <span style={{ color: T.amber }}>melhor.</span>
+        </div>
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: 300, color: T.textMuted, marginTop: "2rem", maxWidth: "420px", lineHeight: 1.6, position: "relative", zIndex: 2 }}>
+          Esse é o produto. Esse é o valor. Essa é a mentalidade operacional da Nexus Intelligence.
+        </p>
+      </div>
+
+      {/* ── COMPONENTES ── */}
+      <section style={{ background: T.navyDeep, padding: "5rem", borderTop: `1px solid ${T.navyBorder}` }}>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: T.amber, display: "block", marginBottom: "1.5rem" }}>04 — Componentes</span>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05, margin: "0 0 1rem" }}>Sistema de <span style={{ color: T.amber }}>UI</span></h2>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "16px", lineHeight: 1.7, color: T.textMuted, maxWidth: "520px", margin: "0 0 3rem" }}>Âmbar para ação, teal para IA, navy para estrutura. Semântica em cada componente.</p>
+
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Botões</p>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", marginBottom: "3rem" }}>
+          <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.06em", padding: "12px 28px", background: T.amber, color: T.navyDeep, border: "none", borderRadius: "6px", cursor: "pointer" }}>Ativar módulo</button>
+          <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 500, letterSpacing: "0.04em", padding: "12px 28px", background: "transparent", color: T.textWhite, border: `1px solid ${T.navyBorder}`, borderRadius: "6px", cursor: "pointer" }}>Ver detalhes</button>
+          <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: 600, letterSpacing: "0.06em", padding: "12px 28px", background: T.teal, color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer" }}>Amanda IA</button>
+          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 10px", borderRadius: "20px", background: "rgba(240,180,41,0.15)", color: T.amber }}>Ação pendente</span>
+          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 10px", borderRadius: "20px", background: "rgba(42,157,143,0.15)", color: T.tealLight }}>IA ativa</span>
+          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 10px", borderRadius: "20px", background: T.navyBorder, color: T.textOff }}>Desativado</span>
+        </div>
+
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Cards de módulo</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "16px", marginBottom: "3rem" }}>
+          {[
+            { icon: "📄", iconBg: "rgba(240,180,41,0.1)", title: "NF-e Automática", badge: "Ativo", badgeBg: "rgba(240,180,41,0.15)", badgeColor: T.amber, desc: "Emissão individual e em lote via Bling. Zero toque humano no processo fiscal." },
+            { icon: "✦",  iconBg: "rgba(42,157,143,0.1)", title: "Amanda — Atendente IA", badge: "Online", badgeBg: "rgba(42,157,143,0.15)", badgeColor: T.tealLight, desc: "Atendimento WhatsApp 24h. Memória persistente por revendedora." },
+            { icon: "₿",  iconBg: "rgba(240,180,41,0.1)", title: "Pix Automatizado", badge: "Efi Bank", badgeBg: "rgba(240,180,41,0.15)", badgeColor: T.amber, desc: "Cobrança e repasse com Pix automático. Follow-up D+5, D+10, D+15." },
+          ].map(c => (
+            <div key={c.title} style={{ background: T.navyCard, border: `1px solid ${T.navyBorder}`, borderRadius: "12px", padding: "1.5rem" }}>
+              <div style={{ width: "36px", height: "36px", borderRadius: "8px", background: c.iconBg, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1rem", fontSize: "16px" }}>{c.icon}</div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "6px" }}>
+                <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: 600, color: T.textWhite, margin: 0 }}>{c.title}</p>
+                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "9px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", padding: "3px 8px", borderRadius: "20px", background: c.badgeBg, color: c.badgeColor, flexShrink: 0, marginLeft: "8px" }}>{c.badge}</span>
+              </div>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: T.textMuted, lineHeight: 1.6, margin: 0 }}>{c.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", letterSpacing: "0.16em", textTransform: "uppercase", color: T.textMuted, marginBottom: "1rem" }}>Cards de métricas</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "16px" }}>
+          {[
+            { label: "Receita por cliente/mês", val: "R$2.830", sub: "Mensalidade + recorrentes", valColor: T.amber, borderColor: T.navyBorder },
+            { label: "Receita anual · 20 clientes", val: "R$679K", sub: "Preço cheio · sem desconto", valColor: T.amber, borderColor: T.navyBorder },
+            { label: "Amanda IA · uptime", val: "24/7", sub: "Zero intervenção humana", valColor: T.tealLight, borderColor: "rgba(42,157,143,0.3)" },
+          ].map(s => (
+            <div key={s.val} style={{ background: T.navyCard, border: `1px solid ${s.borderColor}`, borderRadius: "12px", padding: "1.75rem" }}>
+              <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: T.textMuted, margin: "0 0 0.75rem" }}>{s.label}</p>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "42px", fontWeight: 800, lineHeight: 1, color: s.valColor, letterSpacing: "-0.02em", margin: "0 0 0.5rem" }}>{s.val}</p>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "13px", color: T.textMuted, margin: 0 }}>{s.sub}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── VOZ — FUNDO CLARO ── */}
+      <section style={{ background: T.offwhite, padding: "5rem", color: T.navyDeep }}>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: 500, letterSpacing: "0.2em", textTransform: "uppercase", color: T.amberDark, display: "block", marginBottom: "1.5rem" }}>05 — Voz e tom</span>
+        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: "48px", fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.05, color: T.navyDeep, margin: "0 0 1rem" }}>Exemplos de <span style={{ color: T.amberDark }}>aplicação</span></h2>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "16px", lineHeight: 1.7, color: T.textMuted, maxWidth: "520px", margin: "0 0 3rem" }}>Como o sistema visual funciona em peças reais de comunicação.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div style={{ background: T.navyMid, border: `1px solid ${T.navyBorder}`, borderRadius: "16px", padding: "2.5rem" }}>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "26px", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 1rem", color: T.textWhite }}>
+              Se um humano <span style={{ color: T.amber }}>está fazendo</span> —<br />amanhã a plataforma faz melhor.
+            </p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: 1.7, color: T.textMuted, margin: "0 0 1.5rem" }}>Por R$ 750/mês nos primeiros 3 meses — menos do que você já paga em um assistente que falta, erra e pede aumento.</p>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "12px", fontWeight: 600, padding: "10px 20px", background: T.amber, color: T.navyDeep, border: "none", borderRadius: "6px", cursor: "pointer" }}>Começar agora</button>
+              <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "12px", fontWeight: 500, padding: "10px 20px", background: "transparent", color: T.textWhite, border: `1px solid ${T.navyBorder}`, borderRadius: "6px", cursor: "pointer" }}>Ver demonstração</button>
+            </div>
+          </div>
+          <div style={{ background: "#FFFFFF", border: `1px solid ${T.grayLight}`, borderRadius: "16px", padding: "2.5rem" }}>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: "26px", fontWeight: 800, lineHeight: 1.1, letterSpacing: "-0.02em", margin: "0 0 1rem", color: T.navyDeep }}>
+              Automatize <span style={{ color: T.amberDark }}>tudo</span> que um humano faz hoje.
+            </p>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: 1.7, color: "#555350", margin: "0 0 1.5rem" }}>21 módulos integrados. NF-e, Pix, maletas, estoque, cobrança, WhatsApp IA, rastreamento logístico.</p>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
+              <button style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "12px", fontWeight: 600, padding: "10px 20px", background: T.amberDark, color: T.offwhite, border: "none", borderRadius: "6px", cursor: "pointer" }}>Agendar demo</button>
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", background: "rgba(240,180,41,0.12)", color: T.amberDark, padding: "6px 14px", borderRadius: "20px" }}>Sem setup · Ativo em 48h</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer style={{ padding: "3rem 5rem", borderTop: `1px solid ${T.navyBorder}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <NexusSymbolNav />
+          <span style={{ fontFamily: "'Syne', sans-serif", fontSize: "13px", fontWeight: 700, letterSpacing: "0.12em", color: T.textWhite }}>NEXUS INTELLIGENCE</span>
+        </div>
+        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "12px", color: T.textMuted }}>Brand Guide 2025 · Versão 2.0 Corrigida</span>
+        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", padding: "4px 10px", background: T.navyCard, border: `1px solid ${T.navyBorder}`, borderRadius: "4px", color: T.amber, letterSpacing: "0.08em" }}>v2.0</span>
+      </footer>
     </div>
   );
 }

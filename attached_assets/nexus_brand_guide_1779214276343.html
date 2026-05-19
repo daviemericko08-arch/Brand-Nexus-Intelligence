@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Intelligence — Brand Guide 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber:       #F0B429;
+    --amber-light: #FDD17A;
+    --amber-dark:  #B88A0F;
+    --navy-deep:   #060C1A;
+    --navy-mid:    #0D1C35;
+    --navy-card:   #111E38;
+    --navy-border: #1C2E50;
+    --teal:        #2A9D8F;
+    --teal-light:  #3BBCAD;
+    --teal-dark:   #1A6B60;
+    --offwhite:    #F5F4F0;
+    --gray-light:  #E8E6E0;
+    --gray-mid:    #9B9890;
+    --text-white:  #FFFFFF;
+    --text-off:    #C8C5BC;
+    --text-muted:  #6B6860;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy-deep);
+    color: var(--text-white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(6,12,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--navy-border);
+    padding: 0 48px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nav .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--text-white);
+  }
+
+  nav .logo-mark svg { width: 28px; height: 28px; }
+
+  nav ul {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav ul a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  nav ul a:hover { color: var(--amber); }
+
+  /* SECTIONS */
+  section { padding: 120px 80px; }
+  section.light { background: var(--offwhite); color: var(--navy-deep); }
+  section.mid { background: var(--navy-mid); }
+  section.dark { background: var(--navy-deep); }
+
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  section.light .section-label { color: var(--amber-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 80px 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-deep);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(240,180,41,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(42,157,143,0.04) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(28,46,80,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,46,80,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .hero-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--text-white);
+    margin-bottom: 16px;
+  }
+
+  .hero-title .accent { color: var(--amber); }
+
+  .hero-sub {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-off);
+    margin-top: 32px;
+    max-width: 480px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-meta {
+    margin-top: 64px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-meta .tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* GRID UTILS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+
+  /* COLOR SYSTEM */
+  .color-swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .color-swatch .swatch-block {
+    height: 120px;
+  }
+
+  .color-swatch .swatch-info {
+    padding: 14px 16px;
+    background: var(--navy-card);
+  }
+
+  section.light .color-swatch .swatch-info {
+    background: var(--gray-light);
+  }
+
+  .color-swatch .swatch-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .color-swatch .swatch-hex {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .color-swatch .swatch-use {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  section.light .color-swatch .swatch-hex,
+  section.light .color-swatch .swatch-use { color: var(--text-muted); }
+
+  /* TYPOGRAPHY SYSTEM */
+  .type-specimen {
+    border: 1px solid var(--navy-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .type-specimen-header {
+    padding: 16px 24px;
+    background: var(--navy-card);
+    border-bottom: 1px solid var(--navy-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .type-specimen-header .label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .type-specimen-header .badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(240,180,41,0.12);
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .type-specimen-body { padding: 32px 24px; }
+
+  /* HIERARCHY DEMO */
+  .hierarchy-demo {
+    padding: 48px 56px;
+    background: var(--navy-mid);
+    border-radius: 16px;
+  }
+
+  .hier-h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--text-white);
+    margin-bottom: 20px;
+  }
+
+  .hier-h1 em { color: var(--amber); font-style: normal; }
+
+  .hier-h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-off);
+    margin-bottom: 8px;
+  }
+
+  .hier-h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+
+  .hier-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 520px;
+  }
+
+  /* LIGHT HIERARCHY DEMO */
+  .hierarchy-demo.light-demo {
+    background: var(--offwhite);
+  }
+
+  .hierarchy-demo.light-demo .hier-h1 { color: var(--navy-deep); }
+  .hierarchy-demo.light-demo .hier-h2 { color: var(--navy-mid); }
+  .hierarchy-demo.light-demo .hier-h3 { color: var(--amber-dark); }
+  .hierarchy-demo.light-demo .hier-body { color: #555350; }
+
+  /* IMPACT MOMENT */
+  .impact-moment {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px;
+    background: var(--navy-deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-moment .bg-accent {
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,180,41,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .impact-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 100px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .impact-text .line-white { color: var(--text-white); }
+  .impact-text .line-amber { color: var(--amber); }
+  .impact-text .line-muted { color: rgba(255,255,255,0.18); }
+
+  .impact-footnote {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-top: 32px;
+    position: relative;
+    z-index: 2;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+
+  /* COMPONENT DEMOS */
+  .comp-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    background: var(--amber);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--text-white);
+    border: 1px solid var(--navy-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+  .btn-teal {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .badge-amber { background: rgba(240,180,41,0.15); color: var(--amber); }
+  .badge-teal  { background: rgba(42,157,143,0.15); color: var(--teal-light); }
+  .badge-navy  { background: var(--navy-border); color: var(--text-off); }
+
+  /* STAT CARD */
+  .stat-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    padding: 28px;
+  }
+
+  .stat-card .stat-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .stat-card .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--amber);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-card .stat-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* MODULE CARD */
+  .module-card {
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .module-card:hover { border-color: rgba(240,180,41,0.3); }
+
+  .module-card .module-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(240,180,41,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .module-card .module-icon.teal-icon {
+    background: rgba(42,157,143,0.1);
+  }
+
+  .module-card .module-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .module-card .module-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* COLOR SEMANTIC LEGEND */
+  .semantic-row {
+    display: flex;
+    gap: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--navy-border);
+  }
+
+  .semantic-block {
+    flex: 1;
+    padding: 24px 20px;
+  }
+
+  .semantic-block:not(:last-child) { border-right: 1px solid var(--navy-border); }
+
+  .semantic-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .semantic-block .sem-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .semantic-block .sem-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* VOICE EXAMPLES */
+  .voice-card {
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .voice-card.dark-voice { background: var(--navy-mid); border: 1px solid var(--navy-border); }
+  .voice-card.light-voice { background: var(--offwhite); }
+
+  .voice-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .voice-card.dark-voice .voice-headline { color: var(--text-white); font-size: 36px; }
+  .voice-card.light-voice .voice-headline { color: var(--navy-deep); font-size: 36px; }
+
+  .voice-headline .va { color: var(--amber); }
+  .voice-card.light-voice .voice-headline .va { color: var(--amber-dark); }
+
+  .voice-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .voice-card.dark-voice .voice-body { color: var(--text-muted); }
+  .voice-card.light-voice .voice-body { color: #555350; }
+
+  /* LOGO SECTION */
+  .logo-grid { display: flex; flex-direction: column; gap: 16px; }
+
+  .logo-variant {
+    border-radius: 12px;
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-dark  { background: var(--navy-deep); border: 1px solid var(--navy-border); }
+  .logo-light { background: var(--offwhite); }
+  .logo-mid   { background: #1A2A48; }
+
+  .logo-text-group { display: flex; flex-direction: column; }
+
+  .logo-wordmark {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+
+  .logo-dark .logo-wordmark  { color: var(--text-white); }
+  .logo-light .logo-wordmark { color: var(--navy-deep); }
+  .logo-mid .logo-wordmark   { color: var(--text-white); }
+
+  .logo-tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .logo-dark .logo-tagline  { color: var(--text-muted); }
+  .logo-light .logo-tagline { color: #888; }
+  .logo-mid .logo-tagline   { color: var(--text-muted); }
+
+  /* DIVIDER */
+  hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--navy-border);
+    margin: 64px 0;
+  }
+
+  section.light hr.section-divider { border-top-color: var(--gray-light); }
+
+  /* HEADING STYLES */
+  h2.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  section.light h2.section-title { color: var(--navy-deep); }
+
+  h2.section-title .accent { color: var(--amber); }
+  section.light h2.section-title .accent { color: var(--amber-dark); }
+
+  p.section-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  section.light p.section-desc { color: #666360; }
+
+  /* SPACING GUIDE */
+  .spacing-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .space-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--navy-border);
+  }
+
+  .space-bar {
+    height: 8px;
+    background: var(--amber);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  .space-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 60px;
+  }
+
+  .space-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-off);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 80px;
+    border-top: 1px solid var(--navy-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-white);
+  }
+
+  footer .footer-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  footer .footer-version {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
+    border-radius: 4px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATED ENTRANCE */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-eyebrow  { animation-delay: 0.1s; }
+  .hero-title    { animation-delay: 0.2s; }
+  .hero-sub      { animation-delay: 0.35s; }
+  .hero-meta     { animation-delay: 0.5s; }
+
+  /* CURSOR ACCENT LINE */
+  .cursor {
+    display: inline-block;
+    width: 4px;
+    height: 0.85em;
+    background: var(--amber);
+    vertical-align: middle;
+    margin-left: 6px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* TAG */
+  .tag-amber {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(240,180,41,0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 48px;
+    right: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+
+  .scroll-hint span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-mark">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="20" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="4" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="20" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+      <line x1="8" y1="6" x2="20" y2="6" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="6" y1="8" x2="6" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="8" y1="22" x2="20" y2="22" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="22" y1="8" x2="22" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="8" y1="8" x2="20" y2="20" stroke="#F0B429" stroke-width="1" opacity="0.5"/>
+    </svg>
+    NEXUS INTELLIGENCE
+  </div>
+  <ul>
+    <li><a href="#cores">Cores</a></li>
+    <li><a href="#tipo">Tipografia</a></li>
+    <li><a href="#hierarquia">Hierarquia</a></li>
+    <li><a href="#componentes">Componentes</a></li>
+    <li><a href="#voz">Voz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Brand Guide 2025 — Versão Corrigida</p>
+    <h1 class="hero-title">
+      Nexus<br>
+      <span class="accent">Intel</span><br>
+      ligence<span class="cursor"></span>
+    </h1>
+    <p class="hero-sub">Sistema de identidade visual completo. Paleta ampliada, hierarquia tipográfica com impacto real e linguagem semântica de cores.</p>
+    <div class="hero-meta">
+      <span class="tag-amber">Versão 2.0</span>
+      <span class="hero-tag" style="font-family:'Space Grotesk';font-size:12px;color:var(--text-muted);letter-spacing:0.08em;">Semijoias · SaaS · Automação</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- CORES -->
+<section class="dark" id="cores">
+  <span class="section-label">01 — Sistema de cores</span>
+  <h2 class="section-title">Paleta <span class="accent">expandida</span></h2>
+  <p class="section-desc">De 5 para 9 tokens com semântica clara. Cada cor tem significado operacional — não é decoração.</p>
+
+  <!-- Cores primárias -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Primárias</p>
+  <div class="grid-3" style="margin-bottom:40px;">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#F0B429;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Âmbar Action</p>
+        <p class="swatch-hex">#F0B429</p>
+        <p class="swatch-use">CTAs, palavras de impacto, acento principal</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#0D1C35;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Navy Mid</p>
+        <p class="swatch-hex">#0D1C35</p>
+        <p class="swatch-use">Fundo de seções escuras, cards, surfaces</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#F5F4F0;border-bottom:1px solid #E0DED8;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Off-white</p>
+        <p class="swatch-hex">#F5F4F0</p>
+        <p class="swatch-use">Seções claras — cria ritmo e contraste</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cores secundárias -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Secundárias</p>
+  <div class="grid-5" style="margin-bottom:40px;">
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#FDD17A;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Âmbar Light</p>
+        <p class="swatch-hex">#FDD17A</p>
+        <p class="swatch-use">Hover states, badges</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#2A9D8F;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Teal IA</p>
+        <p class="swatch-hex">#2A9D8F</p>
+        <p class="swatch-use">Amanda, módulos de IA</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#060C1A;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Navy Deep</p>
+        <p class="swatch-hex">#060C1A</p>
+        <p class="swatch-use">Fundo principal do hero</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#E8E6E0;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Gray Light</p>
+        <p class="swatch-hex">#E8E6E0</p>
+        <p class="swatch-use">Dividers em seções claras</p>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-block" style="background:#1C2E50;"></div>
+      <div class="swatch-info">
+        <p class="swatch-name" style="color:var(--text-white);">Navy Border</p>
+        <p class="swatch-hex">#1C2E50</p>
+        <p class="swatch-use">Borders e separadores escuros</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semântica de cores -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Semântica — cada cor tem um papel</p>
+  <div class="semantic-row">
+    <div class="semantic-block">
+      <div class="semantic-dot" style="background:var(--amber);"></div>
+      <p class="sem-title" style="color:var(--text-white);">Âmbar = Ação</p>
+      <p class="sem-desc">CTAs, chamadas para ação, palavras-chave em headlines, números de impacto. É o ouro — conecta com o produto.</p>
+    </div>
+    <div class="semantic-block">
+      <div class="semantic-dot" style="background:#1C3A6B;width:12px;height:12px;border-radius:50%;border:2px solid #2A4A80;"></div>
+      <p class="sem-title" style="color:var(--text-white);">Navy = Estrutura</p>
+      <p class="sem-desc">Fundos, cards, containers. É a base sólida que ancora tudo — confiança, seriedade, profundidade.</p>
+    </div>
+    <div class="semantic-block">
+      <div class="semantic-dot" style="background:var(--teal);"></div>
+      <p class="sem-title" style="color:var(--text-white);">Teal = Inteligência</p>
+      <p class="sem-desc">Tudo relacionado à IA: Amanda, automações, módulos inteligentes, status de sistema ativo.</p>
+    </div>
+    <div class="semantic-block">
+      <div class="semantic-dot" style="background:#E8E6E0;"></div>
+      <p class="sem-title" style="color:var(--text-white);">Off-white = Clareza</p>
+      <p class="sem-desc">Seções de conteúdo, formulários, depoimentos. Cria respiração e contraste no ritmo visual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section class="light" id="tipo">
+  <span class="section-label">02 — Tipografia</span>
+  <h2 class="section-title">Três fontes, <span class="accent">três papéis</span></h2>
+  <p class="section-desc">Cada fonte tem responsabilidade exclusiva. Misturar os papéis destrói a hierarquia.</p>
+
+  <div class="grid-3">
+    <div class="type-specimen" style="border-color:var(--gray-light);">
+      <div class="type-specimen-header" style="background:var(--gray-light);border-bottom-color:var(--gray-light);">
+        <span class="label" style="color:var(--text-muted);">Display</span>
+        <span class="badge" style="background:rgba(176,134,15,0.12);color:var(--amber-dark);">Headlines H1–H2</span>
+      </div>
+      <div class="type-specimen-body">
+        <p style="font-family:'Syne';font-size:52px;font-weight:800;line-height:0.9;color:var(--navy-deep);letter-spacing:-0.02em;margin-bottom:20px;">Syne</p>
+        <p style="font-family:'Syne';font-size:14px;font-weight:500;color:var(--navy-mid);letter-spacing:0.02em;line-height:1.6;">ABCDEFGHIJKLMN<br>OPQRSTUVWXYZ</p>
+        <hr style="border:none;border-top:1px solid var(--gray-light);margin:20px 0;">
+        <p style="font-family:'Syne';font-size:18px;font-weight:800;color:var(--navy-deep);">Automatize.</p>
+        <p style="font-family:'Syne';font-size:18px;font-weight:800;color:var(--amber-dark);">Cresça. Domine.</p>
+        <p style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);margin-top:16px;">Peso: 700 · 800 — Impacto puro</p>
+      </div>
+    </div>
+
+    <div class="type-specimen" style="border-color:var(--gray-light);">
+      <div class="type-specimen-header" style="background:var(--gray-light);border-bottom-color:var(--gray-light);">
+        <span class="label" style="color:var(--text-muted);">Sub-heading</span>
+        <span class="badge" style="background:rgba(42,157,143,0.1);color:var(--teal-dark);">H3–H4 · Labels · Badges</span>
+      </div>
+      <div class="type-specimen-body">
+        <p style="font-family:'Space Grotesk';font-size:52px;font-weight:600;line-height:0.9;color:var(--navy-deep);letter-spacing:-0.02em;margin-bottom:20px;">SG</p>
+        <p style="font-family:'Space Grotesk';font-size:14px;font-weight:400;color:var(--navy-mid);letter-spacing:0.04em;line-height:1.6;">ABCDEFGHIJKLMN<br>OPQRSTUVWXYZ</p>
+        <hr style="border:none;border-top:1px solid var(--gray-light);margin:20px 0;">
+        <p style="font-family:'Space Grotesk';font-size:16px;font-weight:600;color:var(--navy-deep);">Plataforma para semijoias</p>
+        <p style="font-family:'Space Grotesk';font-size:13px;font-weight:400;color:#666;">21 módulos · R$ 2.830/cliente</p>
+        <p style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);margin-top:16px;">Peso: 300 · 400 · 500 · 600 — Clareza técnica</p>
+      </div>
+    </div>
+
+    <div class="type-specimen" style="border-color:var(--gray-light);">
+      <div class="type-specimen-header" style="background:var(--gray-light);border-bottom-color:var(--gray-light);">
+        <span class="label" style="color:var(--text-muted);">Body</span>
+        <span class="badge" style="background:rgba(13,28,53,0.08);color:var(--navy-mid);">Corpo · Descrições · UI</span>
+      </div>
+      <div class="type-specimen-body">
+        <p style="font-family:'Inter';font-size:52px;font-weight:300;line-height:0.9;color:var(--navy-deep);letter-spacing:-0.02em;margin-bottom:20px;">Inter</p>
+        <p style="font-family:'Inter';font-size:14px;font-weight:400;color:var(--navy-mid);letter-spacing:0.01em;line-height:1.7;">ABCDEFGHIJKLMN<br>OPQRSTUVWXYZ</p>
+        <hr style="border:none;border-top:1px solid var(--gray-light);margin:20px 0;">
+        <p style="font-family:'Inter';font-size:14px;font-weight:400;color:#444;line-height:1.7;">A Nexus Intelligence elimina o trabalho manual da sua operação, devolvendo tempo para quem realmente importa.</p>
+        <p style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);margin-top:16px;">Peso: 400 · 500 — Leitura fluida</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIERARQUIA -->
+<section class="mid" id="hierarquia">
+  <span class="section-label">03 — Hierarquia tipográfica</span>
+  <h2 class="section-title">Saltos <span class="accent">radicais</span></h2>
+  <p class="section-desc">A diferença entre display e body deve ser chocante. É isso que cria presença de marca.</p>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div class="hierarchy-demo">
+      <p class="hier-h3">Módulo Ativo — Amanda IA</p>
+      <h1 class="hier-h1">Zero<br><em>Toque</em><br>Humano.</h1>
+      <p class="hier-h2">Plataforma de Semijoias</p>
+      <p class="hier-body">Cada revendedora recebe comunicação automática no prazo certo. Sem intervenção humana. Sem erro. Sem esquecimento.</p>
+    </div>
+    <div class="hierarchy-demo light-demo">
+      <p class="hier-h3">Resultado comprovado</p>
+      <h1 class="hier-h1" style="color:var(--navy-deep);">R$<em>2.830</em><br>/mês</h1>
+      <p class="hier-h2" style="color:var(--navy-mid);">por cliente ativo</p>
+      <p class="hier-body" style="color:#555350;">Mensalidade + serviços recorrentes. O cliente vê R$ 1.500. Você recebe R$ 2.830. Essa é a estrutura de valor invisível.</p>
+    </div>
+  </div>
+
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Escala de tamanhos</p>
+  <div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:12px;padding:32px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--navy-border);">
+        <span style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);min-width:80px;letter-spacing:0.08em;">H1 Display</span>
+        <span style="font-family:'Syne';font-size:72px;font-weight:800;line-height:1;color:var(--text-white);">96–140px</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--navy-border);">
+        <span style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);min-width:80px;letter-spacing:0.08em;">H2</span>
+        <span style="font-family:'Syne';font-size:40px;font-weight:700;line-height:1;color:var(--text-off);">40–48px</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--navy-border);">
+        <span style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);min-width:80px;letter-spacing:0.08em;">H3 Label</span>
+        <span style="font-family:'Space Grotesk';font-size:24px;font-weight:600;line-height:1;color:var(--amber);">24px · uppercase</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--navy-border);">
+        <span style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);min-width:80px;letter-spacing:0.08em;">Body</span>
+        <span style="font-family:'Inter';font-size:16px;font-weight:400;line-height:1;color:var(--text-muted);">16px · weight 400 · line-height 1.7</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;padding:12px 0;">
+        <span style="font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);min-width:80px;letter-spacing:0.08em;">Micro</span>
+        <span style="font-family:'Inter';font-size:12px;font-weight:400;line-height:1;color:var(--text-muted);">12px · uppercase letter-spacing · labels e metadados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<div class="impact-moment">
+  <div class="bg-accent"></div>
+  <div class="impact-text">
+    <span class="line-white">Se um humano</span><br>
+    <span class="line-amber">está fazendo —</span><br>
+    <span class="line-muted">amanhã</span>
+    <span class="line-white"> a plataforma</span><br>
+    <span class="line-white">faz </span><span class="line-amber">melhor.</span>
+  </div>
+  <p class="impact-footnote">Esse é o produto. Esse é o valor. Essa é a mentalidade operacional da Nexus Intelligence.</p>
+</div>
+
+<!-- COMPONENTES -->
+<section class="dark" id="componentes">
+  <span class="section-label">04 — Componentes</span>
+  <h2 class="section-title">Sistema de <span class="accent">UI</span></h2>
+  <p class="section-desc">Cada componente usa as cores com intenção semântica. Âmbar para ação, teal para IA, navy para estrutura.</p>
+
+  <!-- Botões -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Botões</p>
+  <div class="comp-row" style="margin-bottom:40px;">
+    <button class="btn-primary">Ativar módulo</button>
+    <button class="btn-secondary">Ver detalhes</button>
+    <button class="btn-teal">Amanda IA</button>
+    <span class="badge badge-amber">Ação pendente</span>
+    <span class="badge badge-teal">IA ativa</span>
+    <span class="badge badge-navy">Módulo desativado</span>
+  </div>
+
+  <!-- Cards de módulo -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Cards de módulo</p>
+  <div class="grid-3" style="margin-bottom:40px;">
+    <div class="module-card">
+      <div class="module-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F0B429" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+        <p class="module-title">NF-e Automática</p>
+        <span class="badge badge-amber" style="font-size:9px;">Ativo</span>
+      </div>
+      <p class="module-desc">Emissão individual e em lote via Bling. Zero toque humano no processo fiscal.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon teal-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A9D8F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+        <p class="module-title">Amanda — Atendente IA</p>
+        <span class="badge badge-teal" style="font-size:9px;">Online</span>
+      </div>
+      <p class="module-desc">Atendimento WhatsApp 24h. Memória persistente por revendedora via Redis + PostgreSQL.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F0B429" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+        <p class="module-title">Pix Automatizado</p>
+        <span class="badge badge-amber" style="font-size:9px;">Efi Bank</span>
+      </div>
+      <p class="module-desc">Cobrança e repasse com Pix automático. Follow-up D+5, D+10, D+15 e negativação Serasa.</p>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px;">Cards de métricas</p>
+  <div class="grid-3">
+    <div class="stat-card">
+      <p class="stat-label">Receita por cliente/mês</p>
+      <p class="stat-value">R$2.830</p>
+      <p class="stat-sub">Mensalidade + serviços recorrentes</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Receita anual · 20 clientes</p>
+      <p class="stat-value">R$679K</p>
+      <p class="stat-sub">Preço cheio · sem desconto inicial</p>
+    </div>
+    <div class="stat-card" style="border-color:rgba(42,157,143,0.3);">
+      <p class="stat-label" style="color:var(--teal);">Amanda IA · uptime</p>
+      <p class="stat-value" style="color:var(--teal-light);">24/7</p>
+      <p class="stat-sub">Zero intervenção humana por padrão</p>
+    </div>
+  </div>
+</section>
+
+<!-- VOZ -->
+<section class="light" id="voz">
+  <span class="section-label">05 — Voz e tom</span>
+  <h2 class="section-title">Exemplos de <span class="accent">aplicação</span></h2>
+  <p class="section-desc">Como o sistema visual funciona em peças reais de comunicação — dark mode e light mode.</p>
+
+  <div class="grid-2">
+    <div class="voice-card dark-voice">
+      <p class="voice-headline">Se um humano <span class="va">está fazendo</span> —<br>amanhã a plataforma faz melhor.</p>
+      <p class="voice-body">A Nexus Intelligence substitui o assistente administrativo que não falta, não erra, não esquece e não pede aumento. Por R$ 750/mês nos primeiros 3 meses — menos do que você já paga.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" style="font-size:12px;padding:10px 20px;">Começar agora</button>
+        <button class="btn-secondary" style="font-size:12px;padding:10px 20px;">Ver demonstração</button>
+      </div>
+    </div>
+    <div class="voice-card light-voice">
+      <p class="voice-headline">Automatize <span class="va">tudo</span> que um humano faz hoje.</p>
+      <p class="voice-body">21 módulos integrados. NF-e, Pix, maletas, estoque, cobrança, WhatsApp IA, rastreamento logístico. Uma plataforma para empresas de semijoias que querem crescer sem contratar mais pessoas.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" style="font-size:12px;padding:10px 20px;background:var(--amber-dark);">Agendar demo</button>
+        <span class="badge" style="background:rgba(240,180,41,0.12);color:var(--amber-dark);align-self:center;font-size:10px;padding:6px 14px;border-radius:20px;letter-spacing:0.1em;font-family:'Space Grotesk';font-weight:700;">Sem setup · Ativo em 48h</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider" style="margin:64px 0;">
+
+  <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);margin-bottom:24px;">Variações de logo</p>
+  <div class="logo-grid">
+    <div class="logo-variant logo-dark">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+        <rect x="4" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+        <rect x="20" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+        <rect x="4" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+        <rect x="20" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+        <line x1="8" y1="6" x2="20" y2="6" stroke="#F0B429" stroke-width="1.5"/>
+        <line x1="6" y1="8" x2="6" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+        <line x1="8" y1="22" x2="20" y2="22" stroke="#F0B429" stroke-width="1.5"/>
+        <line x1="22" y1="8" x2="22" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+        <line x1="8" y1="8" x2="20" y2="20" stroke="#F0B429" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <div class="logo-text-group">
+        <span class="logo-wordmark">NEXUS</span>
+        <span class="logo-tagline">Intelligence</span>
+      </div>
+      <span style="margin-left:auto;font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);letter-spacing:0.08em;">Versão principal — fundo escuro</span>
+    </div>
+    <div class="logo-variant logo-light">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+        <rect x="4" y="4" width="4" height="4" rx="1" fill="#B88A0F"/>
+        <rect x="20" y="4" width="4" height="4" rx="1" fill="#B88A0F"/>
+        <rect x="4" y="20" width="4" height="4" rx="1" fill="#B88A0F"/>
+        <rect x="20" y="20" width="4" height="4" rx="1" fill="#B88A0F"/>
+        <line x1="8" y1="6" x2="20" y2="6" stroke="#B88A0F" stroke-width="1.5"/>
+        <line x1="6" y1="8" x2="6" y2="20" stroke="#B88A0F" stroke-width="1.5"/>
+        <line x1="8" y1="22" x2="20" y2="22" stroke="#B88A0F" stroke-width="1.5"/>
+        <line x1="22" y1="8" x2="22" y2="20" stroke="#B88A0F" stroke-width="1.5"/>
+        <line x1="8" y1="8" x2="20" y2="20" stroke="#B88A0F" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <div class="logo-text-group">
+        <span class="logo-wordmark" style="color:var(--navy-deep);">NEXUS</span>
+        <span class="logo-tagline" style="color:#888;">Intelligence</span>
+      </div>
+      <span style="margin-left:auto;font-family:'Space Grotesk';font-size:11px;color:#888;letter-spacing:0.08em;">Versão modo claro</span>
+    </div>
+    <div class="logo-variant logo-mid">
+      <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+        <rect x="4" y="4" width="4" height="4" rx="1" fill="#FDD17A"/>
+        <rect x="20" y="4" width="4" height="4" rx="1" fill="#FDD17A"/>
+        <rect x="4" y="20" width="4" height="4" rx="1" fill="#FDD17A"/>
+        <rect x="20" y="20" width="4" height="4" rx="1" fill="#FDD17A"/>
+        <line x1="8" y1="6" x2="20" y2="6" stroke="#FDD17A" stroke-width="1.5"/>
+        <line x1="6" y1="8" x2="6" y2="20" stroke="#FDD17A" stroke-width="1.5"/>
+        <line x1="8" y1="22" x2="20" y2="22" stroke="#FDD17A" stroke-width="1.5"/>
+        <line x1="22" y1="8" x2="22" y2="20" stroke="#FDD17A" stroke-width="1.5"/>
+        <line x1="8" y1="8" x2="20" y2="20" stroke="#FDD17A" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <div class="logo-text-group">
+        <span class="logo-wordmark">NEXUS</span>
+        <span class="logo-tagline">Intelligence</span>
+      </div>
+      <span style="margin-left:auto;font-family:'Space Grotesk';font-size:11px;color:var(--text-muted);letter-spacing:0.08em;">Versão navy intermediário</span>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇAMENTO -->
+<section class="mid">
+  <span class="section-label">06 — Espaçamento e grid</span>
+  <h2 class="section-title">Sistema de <span class="accent">espaços</span></h2>
+  <p class="section-desc">Espaço generoso é o que separa presença de amador. A Nexus usa múltiplos de 8px.</p>
+
+  <div class="grid-2">
+    <div class="spacing-demo">
+      <div class="space-row">
+        <span class="space-label">xs</span>
+        <div class="space-bar" style="width:8px;"></div>
+        <span class="space-value">8px — gaps internos de componentes</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">sm</span>
+        <div class="space-bar" style="width:16px;"></div>
+        <span class="space-value">16px — padding de cards</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">md</span>
+        <div class="space-bar" style="width:24px;"></div>
+        <span class="space-value">24px — gap entre cards em grid</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">lg</span>
+        <div class="space-bar" style="width:40px;"></div>
+        <span class="space-value">40px — margem entre seções internas</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">xl</span>
+        <div class="space-bar" style="width:64px;"></div>
+        <span class="space-value">64px — espaço entre blocos de conteúdo</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">2xl</span>
+        <div class="space-bar" style="width:100px;opacity:0.4;"></div>
+        <span class="space-value">120px — padding de seção (topo/base)</span>
+      </div>
+    </div>
+
+    <div style="background:var(--navy-card);border:1px solid var(--navy-border);border-radius:12px;padding:32px;">
+      <p style="font-family:'Space Grotesk';font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;">Regras de grid</p>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="padding:16px;background:var(--navy-mid);border-radius:8px;">
+          <p style="font-family:'Space Grotesk';font-size:13px;font-weight:500;color:var(--amber);margin-bottom:6px;">Padding de seção</p>
+          <p style="font-family:'Inter';font-size:13px;color:var(--text-muted);">80px lateral · 120px vertical em desktop. Nunca menos que 48px lateral em qualquer dispositivo.</p>
+        </div>
+        <div style="padding:16px;background:var(--navy-mid);border-radius:8px;">
+          <p style="font-family:'Space Grotesk';font-size:13px;font-weight:500;color:var(--teal-light);margin-bottom:6px;">Grid de 12 colunas</p>
+          <p style="font-family:'Inter';font-size:13px;color:var(--text-muted);">Conteúdo principal em 8 colunas (max 960px). Margens generosas. Nunca stretch até a borda.</p>
+        </div>
+        <div style="padding:16px;background:var(--navy-mid);border-radius:8px;">
+          <p style="font-family:'Space Grotesk';font-size:13px;font-weight:500;color:var(--text-off);margin-bottom:6px;">Border radius</p>
+          <p style="font-family:'Inter';font-size:13px;color:var(--text-muted);">Cards: 12px · Botões: 6px · Badges: 20px (pill) · Modais: 20px</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+      <rect x="4" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="20" y="4" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="4" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+      <rect x="20" y="20" width="4" height="4" rx="1" fill="#F0B429"/>
+      <line x1="8" y1="6" x2="20" y2="6" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="6" y1="8" x2="6" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="8" y1="22" x2="20" y2="22" stroke="#F0B429" stroke-width="1.5"/>
+      <line x1="22" y1="8" x2="22" y2="20" stroke="#F0B429" stroke-width="1.5"/>
+    </svg>
+    <span class="footer-brand">NEXUS INTELLIGENCE</span>
+  </div>
+  <p class="footer-meta">Brand Guide 2025 — Uso interno e materiais de marca</p>
+  <span class="footer-version">v2.0 — Corrigido</span>
+</footer>
+
+</body>
+</html>
